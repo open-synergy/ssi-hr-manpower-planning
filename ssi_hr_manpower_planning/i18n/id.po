@@ -20,7 +20,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__name
 msgid "# Document"
-msgstr ""
+msgstr "No. Dokumen"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__head_count_id
@@ -35,61 +35,68 @@ msgid "# Manpower Planning"
 msgstr "# Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.res_config_settings_view_form
+msgid ""
+"<span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-"
+"specific.\" groups=\"base.group_multi_company\"/>"
+msgstr ""
+"<span class=\"fa fa-lg fa-building-o\" title=\"Nilai yang diatur di sini "
+"khusus untuk perusahaan.\" groups=\"base.group_multi_company\"/>"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_needaction
-#, fuzzy
 msgid "Action Needed"
-msgstr "Jumlah Dibutuhkan"
+msgstr "Perlu Tindakan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__active
 msgid "Active"
-msgstr ""
+msgstr "Aktif"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__active_approval_ids
-#, fuzzy
 msgid "Active Approvals"
-msgstr "Menunggu Persetujuan"
+msgstr "Persetujuan Aktif"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__active_approver_partner_ids
 msgid "Active Partners"
-msgstr ""
+msgstr "Mitra Aktif"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__active_approver_user_ids
 msgid "Active Users"
-msgstr ""
+msgstr "Pengguna Aktif"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitas"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Dekorasi Pengecualian Aktivitas"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Status Aktivitas"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Ikon Jenis Aktivitas"
 
 #. module: ssi_hr_manpower_planning
 #: model:res.groups,name:ssi_hr_manpower_planning.manpower_head_count_all_group
@@ -101,22 +108,22 @@ msgstr "Semua"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
-msgstr ""
+msgstr "Templat Kebijakan yang Diizinkan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__approval_template_id
 msgid "Approval Configuration"
-msgstr ""
+msgstr "Konfigurasi Persetujuan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__approval_template_id
 msgid "Approval Template"
-msgstr ""
+msgstr "Templat Persetujuan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__approval_ids
 msgid "Approvals"
-msgstr ""
+msgstr "Persetujuan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__approve_ok
@@ -125,78 +132,76 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Approve' button"
 msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__approved
 msgid "Approved"
-msgstr ""
+msgstr "Disetujui"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Jumlah Lampiran"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__approve_ok
 msgid "Can Approve"
-msgstr ""
+msgstr "Dapat Menyetujui"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__cancel_ok
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__cancel_ok
-#, fuzzy
 msgid "Can Cancel"
-msgstr "Dibatalkan"
+msgstr "Dapat Membatalkan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__confirm_ok
 msgid "Can Confirm"
-msgstr ""
+msgstr "Dapat Mengonfirmasi"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__done_ok
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__done_ok
 msgid "Can Finished"
-msgstr ""
+msgstr "Dapat Diselesaikan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__manual_number_ok
 msgid "Can Input Manual Document Number"
-msgstr ""
+msgstr "Dapat Mengisi Nomor Dokumen Manual"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__reject_ok
-#, fuzzy
 msgid "Can Reject"
-msgstr "Ditolak"
+msgstr "Dapat Menolak"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__restart_ok
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__restart_ok
 msgid "Can Restart"
-msgstr ""
+msgstr "Dapat Memulai Ulang"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__restart_approval_ok
-#, fuzzy
 msgid "Can Restart Approval"
-msgstr "Menunggu Persetujuan"
+msgstr "Dapat Memulai Ulang Persetujuan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__open_ok
-#, fuzzy
 msgid "Can Start"
-msgstr "Tanggal Mulai"
+msgstr "Dapat Memulai"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__cancel_reason_id
-#, fuzzy
 msgid "Cancel Reason"
-msgstr "Dibatalkan"
+msgstr "Alasan Pembatalan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__cancel_ok
@@ -206,11 +211,28 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Cancel' button"
 msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_summary__state__cancel
 msgid "Cancelled"
 msgstr "Dibatalkan"
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__category
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_view_search
+#, python-format
+msgid "Category"
+msgstr "Kategori"
+
+#. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
+msgid "Category Recap"
+msgstr "Rekap Kategori"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__is_terminate
@@ -234,7 +256,12 @@ msgstr "Akhir"
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__code
 msgid "Code"
-msgstr ""
+msgstr "Kode"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model,name:ssi_hr_manpower_planning.model_res_company
+msgid "Companies"
+msgstr "Perusahaan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__company_id
@@ -248,9 +275,8 @@ msgstr "Perusahaan"
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__company_partner_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__company_partner_id
-#, fuzzy
 msgid "Company Partner"
-msgstr "Perusahaan"
+msgstr "Mitra Perusahaan"
 
 #. module: ssi_hr_manpower_planning
 #: model:res.groups,name:ssi_hr_manpower_planning.manpower_head_count_company_child_group
@@ -272,11 +298,20 @@ msgid ""
 "* Automatically filled with user's company.\n"
 "  Default company can be changed"
 msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Terisi otomatis dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
 
 #. module: ssi_hr_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_head_count_view_form
 msgid "Compute Lines"
 msgstr "Hitung Baris"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model,name:ssi_hr_manpower_planning.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan Konfigurasi"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__confirm_ok
@@ -285,11 +320,29 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Confirm' button"
 msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__contract_continue_percent
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
+#, python-format
+msgid "Continued Contracts (%)"
+msgstr "Kontrak Dilanjutkan (%)"
 
 #. module: ssi_hr_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_contract_recommendation_view_form
 msgid "Contract"
 msgstr "Kontrak"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_company__manpower_contract_employment_status_ids
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_config_settings__manpower_contract_employment_status_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.res_config_settings_view_form
+msgid "Contract Employment Statuses"
+msgstr "Status Kepegawaian Kontrak"
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -345,7 +398,7 @@ msgstr "Tinjauan kontrak karyawan departemen."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Dibuat oleh"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__create_date
@@ -355,7 +408,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Dibuat pada"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__date_end
@@ -418,8 +471,10 @@ msgstr "Departemen: %s"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_report_ssi_hr_manpower_planning_manpower_planning_summary__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_company__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_config_settings__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nama Tampilan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_summary__state__done
@@ -434,6 +489,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Done' button"
 msgstr ""
+"Kebijakan Selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Selesai'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_summary__state__draft
@@ -463,6 +521,35 @@ msgid "Employee whose contract is reviewed."
 msgstr "Karyawan yang kontraknya ditinjau."
 
 #. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.res_config_settings_view_form
+msgid ""
+"Employees with one of these statuses are listed by\n"
+"                            the Generate Contract button of a manpower planning."
+msgstr ""
+"Karyawan dengan salah satu status ini didaftarkan oleh\n"
+"                            tombol Buat Kontrak pada perencanaan tenaga kerja."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_res_config_settings__manpower_contract_employment_status_ids
+msgid ""
+"Employment statuses of the employees whose contract is reviewed in a "
+"manpower planning."
+msgstr ""
+"Status kepegawaian karyawan yang kontraknya ditinjau dalam perencanaan "
+"tenaga kerja."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_res_company__manpower_contract_employment_status_ids
+msgid ""
+"Employment statuses of the employees whose contract is reviewed in a "
+"manpower planning. The Generate Contract button of a manpower planning takes"
+" the employees of the company that have one of these statuses."
+msgstr ""
+"Status kepegawaian karyawan yang kontraknya ditinjau dalam perencanaan "
+"tenaga kerja. Tombol Buat Kontrak pada perencanaan tenaga kerja mengambil "
+"karyawan perusahaan yang memiliki salah satu status ini."
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__date_contract_end
 msgid ""
 "End date of the employee contract. Filled from the employee and can be "
@@ -484,32 +571,45 @@ msgid "Filled"
 msgstr "Terisi"
 
 #. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__percent_filled
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
+#, python-format
+msgid "Filled (%)"
+msgstr "Terisi (%)"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Pengikut"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_channel_ids
 msgid "Followers (Channels)"
-msgstr ""
+msgstr "Pengikut (Saluran)"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Pengikut (Mitra)"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_summary__category__formation
+msgid "Formation"
+msgstr "Formasi"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__formation_ids
@@ -524,6 +624,8 @@ msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
 msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau"
+" informasi tambahan terkait transaksi."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__notes
@@ -534,6 +636,11 @@ msgstr "Catatan bebas tentang tinjauan kontrak ini."
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__notes
 msgid "Free-form remarks about this formation line."
 msgstr "Catatan bebas tentang baris formasi ini."
+
+#. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_view_form
+msgid "Generate Contract"
+msgstr "Buat Kontrak"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.actions.act_window,name:ssi_hr_manpower_planning.manpower_head_count_action
@@ -550,7 +657,8 @@ msgstr "Jumlah Karyawan"
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__line_ids
 msgid ""
 "Head count per department and job position, built by the compute button."
-msgstr "Jumlah karyawan per departemen dan jabatan, dibuat oleh tombol hitung."
+msgstr ""
+"Jumlah karyawan per departemen dan jabatan, dibuat oleh tombol hitung."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count_line__head_count_id
@@ -567,22 +675,24 @@ msgstr "Rekam jumlah karyawan pemilik baris ini."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_report_ssi_hr_manpower_planning_manpower_planning_summary__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_company__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_config_settings__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Ikon"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_needaction
@@ -592,21 +702,21 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__message_needaction
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__message_unread
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_has_error
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__message_has_error
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Adalah Pengikut"
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -655,8 +765,10 @@ msgstr "Masuk"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_report_ssi_hr_manpower_planning_manpower_planning_summary____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_company____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_res_config_settings____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Terakhir Diubah pada"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__write_uid
@@ -666,7 +778,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Terakhir Diperbarui oleh"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__write_date
@@ -676,13 +788,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Terakhir Diperbarui pada"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__department_id
 msgid ""
-"Limit the snapshot to the employees of this department. Leave empty to count "
-"all departments."
+"Limit the snapshot to the employees of this department. Leave empty to count"
+" all departments."
 msgstr ""
 "Batasi rekaman pada karyawan departemen ini. Kosongkan untuk menghitung "
 "semua departemen."
@@ -703,7 +815,7 @@ msgstr "PERENCANAAN TENAGA KERJA %s"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_main_attachment_id
 msgid "Main Attachment"
-msgstr ""
+msgstr "Lampiran Utama"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model,name:ssi_hr_manpower_planning.model_manpower_contract_recommendation
@@ -743,6 +855,7 @@ msgstr "Rekam Jumlah Karyawan"
 #: model:ir.ui.menu,name:ssi_hr_manpower_planning.manpower_planning_menu
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.res_config_settings_view_form
 #, python-format
 msgid "Manpower Planning"
 msgstr "Perencanaan Tenaga Kerja"
@@ -770,9 +883,8 @@ msgstr "Ringkasan Perencanaan Tenaga Kerja PDF"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model,name:ssi_hr_manpower_planning.model_report_ssi_hr_manpower_planning_manpower_planning_summary
-#, fuzzy
 msgid "Manpower Planning Summary Report"
-msgstr "Ringkasan Perencanaan Tenaga Kerja"
+msgstr "Laporan Ringkasan Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.actions.report,name:ssi_hr_manpower_planning.action_report_manpower_planning_summary_xlsx
@@ -781,9 +893,8 @@ msgstr "Ringkasan Perencanaan Tenaga Kerja XLSX"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model,name:ssi_hr_manpower_planning.model_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx
-#, fuzzy
 msgid "Manpower Planning Summary XLSX Report"
-msgstr "Ringkasan Perencanaan Tenaga Kerja XLSX"
+msgstr "Laporan XLSX Ringkasan Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.actions.act_window,name:ssi_hr_manpower_planning.manpower_planning_action
@@ -825,6 +936,9 @@ msgid ""
 "\n"
 "* If active user can edit document number"
 msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengedit nomor dokumen"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__active
@@ -836,6 +950,12 @@ msgid ""
 "* Set master data as inactive if master data no longger needed,\n"
 "but master data already used on transaction"
 msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__code
@@ -847,38 +967,43 @@ msgid ""
 "  Sequence template mush be set to perform this action\n"
 "  Only master data with '/' code will be assign automatic code"
 msgstr ""
+"Pengidentifikasi unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Template penomoran harus disetel untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Kesalahan Pengiriman Pesan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Pesan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Batas Waktu Aktivitas Saya"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__name
 msgid "Name"
-msgstr ""
+msgstr "Nama"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__need_validation
-#, fuzzy
 msgid "Need Validation"
-msgstr "Validator"
+msgstr "Perlu Validasi"
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -897,32 +1022,31 @@ msgstr "Tenaga kerja yang dibutuhkan, terisi, dan kosong per jabatan."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Batas Waktu Aktivitas Berikutnya"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Ringkasan Aktivitas Berikutnya"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Jenis Aktivitas Berikutnya"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__next_approval_ids
 msgid "Next Approvals"
-msgstr ""
+msgstr "Persetujuan Berikutnya"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__note
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__note
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__note
-#, fuzzy
 msgid "Note"
 msgstr "Catatan"
 
@@ -940,7 +1064,7 @@ msgstr "Catatan"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Jumlah Tindakan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count_line__opening_count
@@ -967,21 +1091,21 @@ msgstr "Jumlah karyawan yang masa kerjanya berakhir selama periode."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Jumlah Kesalahan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__message_needaction_counter
 msgid "Number of messages which requires an action"
-msgstr ""
+msgstr "Jumlah pesan yang memerlukan tindakan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled
@@ -1006,7 +1130,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__message_unread_counter
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__message_unread_counter
 msgid "Number of unread messages"
-msgstr ""
+msgstr "Jumlah pesan yang belum dibaca"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_summary__state__open
@@ -1028,6 +1152,40 @@ msgid ""
 "* Used for reporting/printing documents that require the company-level\n"
 "  partner instead of the responsible user's partner."
 msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra\n"
+"  tingkat perusahaan, bukan mitra pengguna penanggung jawab."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__contract_continue_percent
+msgid ""
+"Percentage of the contract review lines that are not ended: lines with a "
+"recommendation that does not terminate the contract, divided by all review "
+"lines. Shown as is, without rounding up."
+msgstr ""
+"Persentase baris tinjauan kontrak yang tidak diakhiri: baris dengan "
+"rekomendasi yang tidak mengakhiri kontrak, dibagi seluruh baris tinjauan. "
+"Ditampilkan apa adanya, tanpa pembulatan ke atas."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__percent_filled
+msgid ""
+"Percentage of the needed manpower that is already filled. Shown as is, "
+"without rounding up."
+msgstr ""
+"Persentase kebutuhan tenaga kerja yang sudah terisi. Ditampilkan apa adanya,"
+" tanpa pembulatan ke atas."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__percent_vacant
+msgid ""
+"Percentage of the needed manpower that is still vacant. Shown as is, without"
+" rounding up."
+msgstr ""
+"Persentase kebutuhan tenaga kerja yang masih kosong. Ditampilkan apa adanya,"
+" tanpa pembulatan ke atas."
 
 #. module: ssi_hr_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
@@ -1049,7 +1207,7 @@ msgstr "Formasi yang direncanakan per jabatan di departemen."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__policy_template_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__policy_template_id
 msgid "Policy Template"
-msgstr ""
+msgstr "Templat Kebijakan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__quantity_filled
@@ -1091,6 +1249,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Reject' button"
 msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__rejected
@@ -1109,9 +1270,8 @@ msgstr "Penanggung Jawab"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_user_id
-#, fuzzy
 msgid "Responsible User"
-msgstr "Penanggung Jawab"
+msgstr "Pengguna Penanggung Jawab"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__restart_approval_ok
@@ -1120,6 +1280,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Restart Approval' button"
 msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__restart_ok
@@ -1129,13 +1292,20 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Restart' button"
 msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Mulai Ulang'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__reviewer_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__reviewer_id
-#, fuzzy
 msgid "Reviewer"
-msgstr "Pelihat"
+msgstr "Pemeriksa"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__category
+msgid "Source of the manpower lines the summary row is built from."
+msgstr "Sumber baris tenaga kerja yang menjadi dasar baris ringkasan."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__date_contract_start
@@ -1158,6 +1328,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Start' button"
 msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Mulai'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__state
@@ -1182,6 +1355,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo telah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__summary_ids
@@ -1253,31 +1430,38 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign "
-"number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Jenis aktivitas pengecualian pada catatan."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_unread
 msgid "Unread Messages"
-msgstr ""
+msgstr "Pesan Belum Dibaca"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_unread_counter
 msgid "Unread Messages Counter"
-msgstr ""
+msgstr "Penghitung Pesan Belum Dibaca"
 
 #. module: ssi_hr_manpower_planning
 #: model:res.groups,name:ssi_hr_manpower_planning.manpower_head_count_user_group
@@ -1300,6 +1484,11 @@ msgid ""
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
 msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pembuat dokumen dapat berbeda dengan pengguna penanggung jawab\n"
+"* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__reviewer_id
@@ -1309,11 +1498,14 @@ msgid ""
 "\n"
 "* Unless it configured to approve reviewer does not equal to approver"
 msgstr ""
+"Pengguna yang bertanggung jawab meninjau dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__active_approver_user_ids
 msgid "Users that can approve/reject document"
-msgstr ""
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -1322,6 +1514,14 @@ msgstr ""
 #, python-format
 msgid "Vacant"
 msgstr "Kosong"
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__percent_vacant
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
+#, python-format
+msgid "Vacant (%)"
+msgstr "Kosong (%)"
 
 #. module: ssi_hr_manpower_planning
 #: model:res.groups,name:ssi_hr_manpower_planning.manpower_head_count_validator_group
@@ -1345,14 +1545,14 @@ msgstr "Menunggu Persetujuan"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__website_message_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Pesan Situs Web"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__state
@@ -1364,3 +1564,8 @@ msgid ""
 "* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
 "  modules (such as confirm/done/cancel mixins) via 'selection_add'."
 msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul\n"
+"  mixin turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
