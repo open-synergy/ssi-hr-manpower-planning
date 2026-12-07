@@ -55,14 +55,13 @@ msgstr "Buat Lowongan"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Dibuat oleh"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__create_date
-#, fuzzy
 msgid "Created on"
-msgstr "Buat Lowongan"
+msgstr "Dibuat pada"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning__date_start
@@ -84,7 +83,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_manpower_planning__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_recruitment_vacancy__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nama Tampilan"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__expected_join_date
@@ -102,7 +101,7 @@ msgstr "Dari Perencanaan Tenaga Kerja"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_recruitment_vacancy__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__job_id
@@ -120,19 +119,19 @@ msgstr "Jabatan yang diminta pada lowongan."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_manpower_planning____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_recruitment_vacancy____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Terakhir Diubah pada"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Terakhir Diperbarui oleh"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Terakhir Diperbarui pada"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_recruitment.field_create_recruitment_vacancy_from_manpower_planning__line_ids
@@ -222,7 +221,6 @@ msgstr "Lowongan"
 
 #. module: ssi_hr_manpower_planning_recruitment
 #: model:ir.model,name:ssi_hr_manpower_planning_recruitment.model_recruitment_vacancy
-#, fuzzy
 msgid "Vacancy"
 msgstr "Lowongan"
 
