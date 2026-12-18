@@ -14,6 +14,40 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/models/manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a manpower planning formation line\n"
+"Database ID: %s\n"
+"Problem: Target must not be negative\n"
+"Solution: Set the target to 0 or more\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/models/manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a manpower planning formation line\n"
+"Database ID: %s\n"
+"Problem: The job position already has a formation line in this planning\n"
+"Solution: Remove the duplicated line\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/wizards/generate_manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Generate formation lines\n"
+"Database ID: %s\n"
+"Problem: Formation lines can only be generated while the planning is draft\n"
+"Solution: Restart the planning to draft first\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__name
 msgid "# Document"
@@ -25,6 +59,7 @@ msgid "# Head Count Snapshot"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__planning_id
@@ -91,6 +126,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__additional_employee_ids
+msgid "Additional Employees"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -190,6 +230,11 @@ msgid "Can Start"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.generate_manpower_planning_formation_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__cancel_reason_id
 msgid "Cancel Reason"
@@ -233,7 +278,7 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__is_vacant
-msgid "Checked automatically when no employee fills this line."
+msgid "Checked automatically when the vacant quantity is greater than zero."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -372,6 +417,7 @@ msgid "Contract reviews of the employees of the department."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__create_uid
@@ -382,6 +428,7 @@ msgid "Created by"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__create_date
@@ -443,6 +490,7 @@ msgid "Department: %s"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__display_name
@@ -477,19 +525,18 @@ msgid "Draft"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
-#: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__employee_id
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__employee_id
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
-#, python-format
-msgid "Employee"
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__planning_id
+msgid ""
+"Draft manpower planning whose formation is generated. It is passed by the "
+"button of the planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__employee_id
-msgid ""
-"Employee who already fills this position. Leave empty when the position is "
-"vacant."
+#: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
+#, python-format
+msgid "Employee"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -546,6 +593,23 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
 #, python-format
 msgid "Filled (%)"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_additional
+msgid "Filled (Additional)"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_main
+msgid "Filled (Main)"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled
+msgid ""
+"Filled number that follows the vacancy basis: main plus additional "
+"employees, or main employees only."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -611,6 +675,17 @@ msgid "Generate Contract"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.generate_manpower_planning_formation_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_view_form
+msgid "Generate Formation"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model,name:ssi_hr_manpower_planning.model_generate_manpower_planning_formation
+msgid "Generate Manpower Planning Formation"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.actions.act_window,name:ssi_hr_manpower_planning.manpower_head_count_action
 #: model:ir.ui.menu,name:ssi_hr_manpower_planning.manpower_head_count_menu
 msgid "Head Count Snapshots"
@@ -633,6 +708,7 @@ msgid "Head count snapshot that owns this line."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__id
@@ -699,6 +775,11 @@ msgid "Job Position"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__job_ids
+msgid "Job Positions"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__job_id
 msgid "Job position of the employee, copied from the employee."
 msgstr ""
@@ -715,7 +796,16 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__job_id
-msgid "Job position this formation line is planned for."
+msgid ""
+"Job position this formation line is planned for. A job position can only "
+"appear once in a planning."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__job_ids
+msgid ""
+"Job positions to generate. Leave empty to generate all job positions of the "
+"company of the planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -724,6 +814,7 @@ msgid "Joined"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line____last_update
@@ -739,6 +830,7 @@ msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__write_uid
@@ -749,6 +841,7 @@ msgid "Last Updated by"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__write_date
@@ -777,10 +870,27 @@ msgid "MANPOWER PLANNING %s"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__generate_manpower_planning_formation__vacancy_basis__main_additional
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__vacancy_basis__main_additional
+msgid "Main + Additional"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_main_attachment_id
 msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__main_employee_ids
+msgid "Main Employees"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__generate_manpower_planning_formation__vacancy_basis__main
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__vacancy_basis__main
+msgid "Main Only"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -1029,6 +1139,19 @@ msgid "Number of employees active on the last day of the period."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_additional
+msgid ""
+"Number of employees that hold this job position as an additional job "
+"position."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_main
+msgid ""
+"Number of employees that hold this job position as their main job position."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count_line__joined_count
 msgid "Number of employees who joined during the period."
 msgstr ""
@@ -1060,17 +1183,10 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled
-msgid ""
-"Number of people already filling this line: 1 when an employee is selected, "
-"otherwise 0."
-msgstr ""
-
-#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity
 msgid ""
-"Number of people needed for this job position. It must be exactly 1 when an "
-"employee is selected."
+"Number of people targeted for this job position. It is filled by the user "
+"and must not be negative."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -1154,13 +1270,13 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__quantity_needed
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_needed
 msgid "Quantity Needed"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__quantity_vacant
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_vacant
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_vacant
 msgid "Quantity Vacant"
 msgstr ""
@@ -1230,6 +1346,30 @@ msgid "Reviewer"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage
+msgid "Shortage (Main + Additional)"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage_main
+msgid "Shortage (Main Only)"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__additional_employee_ids
+msgid ""
+"Snapshot of the employees that hold this job position as an additional job "
+"position. Written by the Generate Formation wizard only."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__main_employee_ids
+msgid ""
+"Snapshot of the employees that hold this job position as their main job "
+"position. Written by the Generate Formation wizard only."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__category
 msgid "Source of the manpower lines the summary row is built from."
 msgstr ""
@@ -1289,6 +1429,32 @@ msgid "Summary"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity
+msgid "Target"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_vacant
+msgid ""
+"Target minus the filled quantity. A negative value means more people than "
+"the target."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage
+msgid ""
+"Target minus the main and additional employees. A negative value means more "
+"people than the target."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage_main
+msgid ""
+"Target minus the main employees. A negative value means more people than the"
+" target."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__is_terminate
 msgid "Terminate Contract"
 msgstr ""
@@ -1309,13 +1475,15 @@ msgid "Total"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__quantity_filled
-msgid "Total manpower already filled by an employee."
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_filled
+msgid "Total manpower already filled for the job position."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_filled
-msgid "Total manpower already filled for the job position."
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__quantity_filled
+msgid ""
+"Total manpower already filled: the distinct employees of all formation "
+"lines, counted per person."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -1410,6 +1578,19 @@ msgid "Users that can approve/reject document"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__vacancy_basis
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__vacancy_basis
+msgid "Vacancy Basis"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__vacancy_basis
+msgid ""
+"Vacancy basis given to the new formation lines. Lines that already exist "
+"keep their own basis."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__is_vacant
@@ -1456,6 +1637,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__vacancy_basis
+msgid ""
+"Which filled number is subtracted from the target to get the vacant "
+"quantity: main and additional employees together, or main employees only."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
