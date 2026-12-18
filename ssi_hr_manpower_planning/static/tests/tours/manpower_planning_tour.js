@@ -122,7 +122,7 @@ odoo.define("ssi_hr_manpower_planning.manpower_planning_tour", function (require
                 },
 
                 // Flow 4 -- On the Formations tab, click Add a line and
-                // fill in Job Position, Employee and Quantity Needed.
+                // fill in Job Position and Target.
                 {
                     content: "Open the Formations tab",
                     trigger: ".o_notebook .nav-link:contains(Formations)",
@@ -145,22 +145,9 @@ odoo.define("ssi_hr_manpower_planning.manpower_planning_tour", function (require
                     in_modal: false,
                 },
                 {
-                    content: "Fill in the Employee",
-                    trigger:
-                        ".o_selected_row .o_field_many2one[name='employee_id'] input",
-                    run: "text Tour MPP Create Employee",
-                },
-                {
-                    content: "Pick the Employee from the dropdown",
-                    trigger:
-                        ".ui-autocomplete:visible .ui-menu-item a:contains(Tour MPP Create Employee)",
-                    in_modal: false,
-                },
-                {
-                    // Quantity is 1 because an employee is selected.
-                    content: "Fill in the Quantity Needed",
+                    content: "Fill in the Target",
                     trigger: ".o_selected_row .o_field_widget[name='quantity']",
-                    run: "text 1",
+                    run: "text 2",
                 },
 
                 // Flow 5 -- On the Contract Reviews tab, click Add a line
@@ -499,6 +486,78 @@ odoo.define("ssi_hr_manpower_planning.manpower_planning_tour", function (require
                     content: "The contract review line is generated",
                     trigger:
                         ".o_field_x2many[name='contract_ids'] .o_data_row:contains(Tour MPP Generate Employee)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/manpower_planning/17-generate-formation.md
+    tour.register(
+        "ssi_hr_manpower_planning_manpower_planning_generate_formation",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            // Flow 2 -- Open the draft planning to fill.
+            openPlanningByDepartment("Tour MPP Formation Dept"),
+            [
+                // Flow 3 -- Click the Generate Formation button.
+                {
+                    content: "Click the Generate Formation button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_generate_formation']",
+                    extra_trigger: ".o_form_view",
+                },
+
+                // Flow 4 -- Fill in the dialog. The job positions are left
+                // empty (all job positions) and the default Vacancy Basis
+                // is kept, so only the dialog itself is waited for.
+                {
+                    content: "The Generate Formation dialog is open",
+                    trigger: ".modal-footer button[name='action_confirm']",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 5 -- Click Generate Formation in the dialog.
+                {
+                    content: "Click Generate Formation in the dialog",
+                    trigger: ".modal-footer button[name='action_confirm']",
+                },
+
+                // Flow 6 -- Open the Formations tab. The row of the fixture
+                // job only exists once the lines are generated, so it
+                // cannot match earlier.
+                {
+                    content: "The dialog is closed",
+                    trigger: ".o_form_view",
+                    extra_trigger: "body:not(.modal-open)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Open the Formations tab",
+                    trigger: ".o_notebook .nav-link:contains(Formations)",
+                    extra_trigger: ".o_form_view",
+                },
+
+                // Post-Condition -- a formation line exists for the job
+                // position. The filled numbers are values and belong to the
+                // unit test; entering the Target (Flow 7-8) is the same
+                // editable list step already covered by the create tour.
+                {
+                    content: "The formation line is generated",
+                    trigger:
+                        ".o_field_x2many[name='formation_ids'] .o_data_row:contains(Tour MPP Formation Job)",
                     run: function () {
                         // Assertion only.
                     },

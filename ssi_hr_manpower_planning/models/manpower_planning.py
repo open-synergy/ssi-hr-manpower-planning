@@ -127,7 +127,8 @@ class ManpowerPlanning(models.Model):
         compute="_compute_quantity_filled",
         compute_sudo=True,
         store=True,
-        help="Total manpower already filled by an employee.",
+        help="Total manpower already filled: the distinct employees of "
+        "all formation lines, counted per person.",
     )
     quantity_vacant = fields.Integer(
         string="Quantity Vacant",
@@ -157,13 +158,27 @@ class ManpowerPlanning(models.Model):
                 result += formation.quantity
             record.quantity_needed = result
 
-    @api.depends("formation_ids", "formation_ids.quantity_filled")
+    @api.depends(
+        "formation_ids",
+        "formation_ids.main_employee_ids",
+        "formation_ids.additional_employee_ids",
+        "formation_ids.vacancy_basis",
+    )
     def _compute_quantity_filled(self):
-        """Sum the quantity filled of all formation lines."""
+        """Count the distinct employees that fill any formation line.
+
+        The main employees of every line are counted, and the additional
+        employees of the lines whose vacancy basis is main plus
+        additional. An employee that appears on several lines is
+        counted once.
+        """
         for record in self:
-            result = 0
+            employees = self.env["hr.employee"]
             for formation in record.formation_ids:
-                result += formation.quantity_filled
+                employees |= formation.main_employee_ids
+                if formation.vacancy_basis == "main_additional":
+                    employees |= formation.additional_employee_ids
+            result = len(employees)
             record.quantity_filled = result
 
     @api.depends("quantity_needed", "quantity_filled")
@@ -211,6 +226,36 @@ class ManpowerPlanning(models.Model):
         """
         for record in self.sudo():
             record._generate_contract()
+
+    def action_generate_formation(self):
+        """Open the wizard that generates the formation lines.
+
+        Triggered by the **Generate Formation** button of a draft
+        planning.
+
+        :return: an ``ir.actions.act_window`` dict opening the wizard
+        """
+        for record in self.sudo():
+            result = record._generate_formation()
+        return result
+
+    def _generate_formation(self):
+        """Build the action that opens the Generate Formation wizard.
+
+        The wizard creates nothing until it is confirmed, so this method
+        only passes the planning to it.
+
+        :return: an ``ir.actions.act_window`` dict opening the wizard
+        """
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": "Generate Formation",
+            "res_model": "generate_manpower_planning_formation",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_planning_id": self.id},
+        }
 
     def _generate_contract(self):
         """Create one review line per employee on a contract status.
