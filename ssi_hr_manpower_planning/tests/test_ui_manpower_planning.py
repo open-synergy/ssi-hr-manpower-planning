@@ -92,6 +92,33 @@ class TestUiManpowerPlanning(HttpSavepointCase):
             }
         )
 
+        # Pre-Condition 17-generate-formation.md: Draft, without any
+        # formation line, and the department has one active employee
+        # whose main job position is the job the tour looks for.
+        formation_department = cls.env["hr.department"].create(
+            {"name": "Tour MPP Formation Dept"}
+        )
+        formation_job = cls.env["hr.job"].create({"name": "Tour MPP Formation Job"})
+        cls.env["hr.employee"].create(
+            {
+                "name": "Tour MPP Formation Employee",
+                "department_id": formation_department.id,
+                "job_id": formation_job.id,
+            }
+        )
+        cls.planning_formation = (
+            cls.env["manpower_planning"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "department_id": formation_department.id,
+                    "date_start": "2026-01-01",
+                    "date_end": "2026-12-31",
+                    "user_id": cls.admin.id,
+                }
+            )
+        )
+
     @classmethod
     def _create_planning(cls, label):
         """Create one Draft planning dedicated to a single tour.
@@ -199,5 +226,16 @@ class TestUiManpowerPlanning(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_hr_manpower_planning_manpower_planning_generate_contract",
+            login="admin",
+        )
+
+    def test_generate_formation(self):
+        """Run the generate formation tour for ``manpower_planning``.
+
+        IK: docs/manpower_planning/17-generate-formation.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_hr_manpower_planning_manpower_planning_generate_formation",
             login="admin",
         )

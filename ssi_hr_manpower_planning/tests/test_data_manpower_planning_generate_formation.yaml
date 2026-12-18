@@ -1,0 +1,698 @@
+options:
+  auto_refresh: true
+
+scenarios:
+  - name: "Generate Formation - All jobs, active employees of the department tree"
+    steps:
+      - step: "Create department P"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept_p"
+        values:
+          name: "MPP GF P"
+
+      - step: "Create department C"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept_c"
+        values:
+          name: "MPP GF C"
+          parent_id: "REC: dept_p.id"
+
+      - step: "Create department O"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept_o"
+        values:
+          name: "MPP GF O"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPP GF Job A"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPP GF Job B"
+
+      - step: "Create job Empty"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_e"
+        values:
+          name: "MPP GF Job Empty"
+
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e1"
+        values:
+          name: "MPP GF Employee 1"
+          department_id: "REC: dept_c.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Create employee 2"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e2"
+        values:
+          name: "MPP GF Employee 2"
+          department_id: "REC: dept_o.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Create employee 3"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e3"
+        values:
+          name: "MPP GF Employee 3"
+          department_id: "REC: dept_p.id"
+          job_id: "REC: job_a.id"
+          active: false
+
+      - step: "Create employee 4"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e4"
+        values:
+          name: "MPP GF Employee 4"
+          department_id: "REC: dept_p.id"
+          job_id: "REC: job_b.id"
+
+      - step: "Create manpower planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept_p.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+        method: "action_confirm"
+
+      - step: "Every job position of the company got a line"
+        action: "search"
+        model: "hr.job"
+        domain:
+          - ["company_id", "=", "REF: base.main_company"]
+          - [
+              "id",
+              "not in",
+              "EVAL: registry['planning'].formation_ids.mapped('job_id').ids",
+            ]
+        save_as: "jobs_without_line"
+        expect_count: 0
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+      - step: "Job A counts the sub-department employee only"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 0
+          quantity_filled_main:
+            type: "value"
+            expected: 1
+          quantity_filled_additional:
+            type: "value"
+            expected: 0
+          vacancy_basis:
+            type: "value"
+            expected: "main_additional"
+
+      - step: "Find the line of job_b"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_b.id"]
+        save_as: "line_b"
+        expect_count: 1
+
+      - step: "Job B counts its employee"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          quantity_filled_main:
+            type: "value"
+            expected: 1
+
+      - step: "Find the line of job_e"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_e.id"]
+        save_as: "line_e"
+        expect_count: 1
+
+      - step: "A job without employee gets a line with target 0"
+        action: "assert"
+        target: "line_e"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 0
+          quantity_filled_main:
+            type: "value"
+            expected: 0
+          quantity_filled_additional:
+            type: "value"
+            expected: 0
+          quantity_vacant:
+            type: "value"
+            expected: 0
+          is_vacant:
+            type: "value"
+            expected: false
+
+  - name: "Generate Formation - Only the selected jobs"
+    steps:
+      - step: "Create department D"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPP GF D"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPP GF Job A"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPP GF Job B"
+
+      - step: "Create manpower planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_a.id"]]
+        method: "action_confirm"
+
+      - step: "Only one line exists"
+        action: "assert"
+        target: "planning"
+        asserts:
+          formation_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+  - name: "Generate Formation - Main and additional job of one employee"
+    steps:
+      - step: "Create department D"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPP GF D"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPP GF Job A"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPP GF Job B"
+
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e1"
+        values:
+          name: "MPP GF Employee 1"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+          additional_job_ids:
+            - [6, 0, ["REC: job_b.id"]]
+
+      - step: "Create manpower planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_a.id", "REC: job_b.id"]]
+        method: "action_confirm"
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+      - step: "Job A has the employee as main"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity_filled_main:
+            type: "value"
+            expected: 1
+          quantity_filled_additional:
+            type: "value"
+            expected: 0
+
+      - step: "Find the line of job_b"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_b.id"]
+        save_as: "line_b"
+        expect_count: 1
+
+      - step: "Job B has the employee as additional"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          quantity_filled_main:
+            type: "value"
+            expected: 0
+          quantity_filled_additional:
+            type: "value"
+            expected: 1
+
+      - step: "The header counts the person once"
+        action: "assert"
+        target: "planning"
+        asserts:
+          quantity_filled:
+            type: "value"
+            expected: 1
+          quantity_needed:
+            type: "value"
+            expected: 0
+          quantity_vacant:
+            type: "value"
+            expected: -1
+
+  - name: "Generate Formation - Running again keeps target and basis"
+    steps:
+      - step: "Create department D"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPP GF D"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPP GF Job A"
+
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e1"
+        values:
+          name: "MPP GF Employee 1"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Create manpower planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+        method: "action_confirm"
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+      - step: "The user fills the target and changes the basis"
+        action: "write"
+        target: "line_a"
+        values:
+          quantity: 3
+          vacancy_basis: "main"
+
+      - step: "Create employee 2"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e2"
+        values:
+          name: "MPP GF Employee 2"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Generate formation again"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+        method: "action_confirm"
+
+      - step: "No line was duplicated"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "lines_again"
+        expect_count: 1
+
+      - step: "Target and basis survive and the filled number is refreshed"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 3
+          vacancy_basis:
+            type: "value"
+            expected: "main"
+          quantity_filled_main:
+            type: "value"
+            expected: 2
+          quantity_vacant:
+            type: "value"
+            expected: 1
+
+  - name: "Generate Formation - Shortage and vacancy basis"
+    steps:
+      - step: "Create department D"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPP GF D"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPP GF Job A"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPP GF Job B"
+
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e1"
+        values:
+          name: "MPP GF Employee 1"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Create employee 2"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e2"
+        values:
+          name: "MPP GF Employee 2"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_b.id"
+          additional_job_ids:
+            - [6, 0, ["REC: job_a.id"]]
+
+      - step: "Create manpower planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_a.id"]]
+        method: "action_confirm"
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+      - step: "Target 2 with main plus additional basis"
+        action: "write"
+        target: "line_a"
+        values:
+          quantity: 2
+
+      - step: "Main plus additional covers the target"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity_filled_main:
+            type: "value"
+            expected: 1
+          quantity_filled_additional:
+            type: "value"
+            expected: 1
+          quantity_shortage:
+            type: "value"
+            expected: 0
+          quantity_shortage_main:
+            type: "value"
+            expected: 1
+          quantity_filled:
+            type: "value"
+            expected: 2
+          quantity_vacant:
+            type: "value"
+            expected: 0
+          is_vacant:
+            type: "value"
+            expected: false
+
+      - step: "Switch the basis to main only"
+        action: "write"
+        target: "line_a"
+        values:
+          vacancy_basis: "main"
+
+      - step: "Main only leaves one vacant"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity_filled:
+            type: "value"
+            expected: 1
+          quantity_vacant:
+            type: "value"
+            expected: 1
+          is_vacant:
+            type: "value"
+            expected: true
+
+      - step: "Target 0 with main only basis"
+        action: "write"
+        target: "line_a"
+        values:
+          quantity: 0
+
+      - step: "More people than the target is a negative vacancy"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity_vacant:
+            type: "value"
+            expected: -1
+          is_vacant:
+            type: "value"
+            expected: false
+
+  - name: "Generate Formation - Snapshot and draft only"
+    steps:
+      - step: "Create department D"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPP GF D"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPP GF Job A"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPP GF Job B"
+
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "e1"
+        values:
+          name: "MPP GF Employee 1"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Create manpower planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_a.id"]]
+        method: "action_confirm"
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The employee moves to another job position"
+        action: "write"
+        target: "e1"
+        values:
+          job_id: "REC: job_b.id"
+
+      - step: "The line keeps its snapshot"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity_filled_main:
+            type: "value"
+            expected: 1
+
+      - step: "The header keeps its snapshot"
+        action: "assert"
+        target: "planning"
+        asserts:
+          quantity_filled:
+            type: "value"
+            expected: 1
+
+      - step: "Generating on a planning that is not draft is rejected"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+        method: "action_confirm"
+        expect_error:
+          type: "UserError"
+          message_contains: "draft"

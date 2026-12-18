@@ -34,8 +34,9 @@ class ManpowerPlanningSummary(models.Model):
         "manpower_planning_formation": [
             "planning_id",
             "job_id",
-            "employee_id",
             "quantity",
+            "quantity_filled",
+            "quantity_vacant",
         ],
     }
 
@@ -162,10 +163,8 @@ class ManpowerPlanningSummary(models.Model):
             f.job_id AS job_id,
             'formation'::varchar AS category,
             f.quantity AS quantity_needed,
-            CASE WHEN f.employee_id IS NULL THEN 0 ELSE f.quantity END
-                AS quantity_filled,
-            CASE WHEN f.employee_id IS NULL THEN f.quantity ELSE 0 END
-                AS quantity_vacant
+            f.quantity_filled AS quantity_filled,
+            f.quantity_vacant AS quantity_vacant
         FROM manpower_planning_formation f
         """
         return [formation_query]

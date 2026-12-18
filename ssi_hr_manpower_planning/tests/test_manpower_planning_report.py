@@ -51,12 +51,11 @@ class TestManpowerPlanningReport(YamlTransactionCase):
                         0,
                         {
                             "job_id": self.job_a.id,
-                            "employee_id": self.employee.id,
+                            "main_employee_ids": [(6, 0, self.employee.ids)],
                             "quantity": 1,
                         },
                     ),
-                    (0, 0, {"job_id": self.job_b.id, "quantity": 2}),
-                    (0, 0, {"job_id": self.job_b.id, "quantity": 1}),
+                    (0, 0, {"job_id": self.job_b.id, "quantity": 3}),
                 ],
                 "contract_ids": [
                     (
@@ -154,11 +153,10 @@ class TestManpowerPlanningReport(YamlTransactionCase):
                         0,
                         {
                             "job_id": self.job_a.id,
-                            "employee_id": self.employee.id,
-                            "quantity": 1,
+                            "main_employee_ids": [(6, 0, self.employee.ids)],
+                            "quantity": 3,
                         },
                     ),
-                    (0, 0, {"job_id": self.job_a.id, "quantity": 2}),
                 ],
             }
         )

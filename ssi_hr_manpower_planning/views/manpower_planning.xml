@@ -56,6 +56,13 @@
         <data>
             <xpath expr="//header/field[@name='state']" position="before">
                 <button
+                        name="action_generate_formation"
+                        type="object"
+                        string="Generate Formation"
+                        class="oe_highlight"
+                        attrs="{'invisible':[('state','!=','draft')]}"
+                    />
+                <button
                         name="action_generate_contract"
                         type="object"
                         string="Generate Contract"
@@ -79,19 +86,39 @@
                     <field name="formation_ids" nolabel="1">
                         <tree editable="bottom">
                             <field name="job_id" options="{'no_create': True}" />
-                            <field name="employee_id" options="{'no_create': True}" />
                             <field name="quantity" />
-                            <field name="quantity_filled" />
+                            <field name="quantity_filled_main" />
+                            <field name="quantity_filled_additional" />
+                            <field name="quantity_shortage" />
+                            <field name="quantity_shortage_main" />
+                            <field name="vacancy_basis" />
+                            <field name="quantity_vacant" />
+                            <field name="quantity_filled" optional="hide" />
                             <field name="is_vacant" optional="hide" />
                             <field name="notes" optional="hide" />
                         </tree>
                         <form>
                             <group name="formation_group_1">
                                 <field name="job_id" />
-                                <field name="employee_id" />
                                 <field name="quantity" />
+                                <field name="vacancy_basis" />
+                                <field name="quantity_filled_main" />
+                                <field name="quantity_filled_additional" />
+                                <field name="quantity_shortage" />
+                                <field name="quantity_shortage_main" />
                                 <field name="quantity_filled" />
+                                <field name="quantity_vacant" />
                                 <field name="notes" />
+                            </group>
+                            <group name="formation_group_2">
+                                <field
+                                        name="main_employee_ids"
+                                        widget="many2many_tags"
+                                    />
+                                <field
+                                        name="additional_employee_ids"
+                                        widget="many2many_tags"
+                                    />
                             </group>
                         </form>
                     </field>

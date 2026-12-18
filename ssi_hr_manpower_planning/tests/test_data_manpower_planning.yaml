@@ -46,16 +46,13 @@ scenarios:
             - - 0
               - 0
               - job_id: "REC: job_a.id"
-                employee_id: "REC: employee.id"
+                main_employee_ids:
+                  - [6, 0, ["REC: employee.id"]]
                 quantity: 1
             - - 0
               - 0
               - job_id: "REC: job_b.id"
-                quantity: 2
-            - - 0
-              - 0
-              - job_id: "REC: job_b.id"
-                quantity: 1
+                quantity: 3
       - step: "Header quantities are summed from the formation lines"
         action: "assert"
         target: "planning"
@@ -152,16 +149,13 @@ scenarios:
             - - 0
               - 0
               - job_id: "REC: job_a.id"
-                employee_id: "REC: employee.id"
+                main_employee_ids:
+                  - [6, 0, ["REC: employee.id"]]
                 quantity: 1
             - - 0
               - 0
               - job_id: "REC: job_b.id"
-                quantity: 2
-            - - 0
-              - 0
-              - job_id: "REC: job_b.id"
-                quantity: 1
+                quantity: 3
       - step: "Confirm planning"
         action: "call"
         target: "planning"
@@ -225,16 +219,13 @@ scenarios:
             - - 0
               - 0
               - job_id: "REC: job_a.id"
-                employee_id: "REC: employee.id"
+                main_employee_ids:
+                  - [6, 0, ["REC: employee.id"]]
                 quantity: 1
             - - 0
               - 0
               - job_id: "REC: job_b.id"
-                quantity: 2
-            - - 0
-              - 0
-              - job_id: "REC: job_b.id"
-                quantity: 1
+                quantity: 3
       - step: "Create cancel reason"
         action: "create"
         model: "base.cancel_reason"
@@ -300,16 +291,13 @@ scenarios:
             - - 0
               - 0
               - job_id: "REC: job_a.id"
-                employee_id: "REC: employee.id"
+                main_employee_ids:
+                  - [6, 0, ["REC: employee.id"]]
                 quantity: 1
             - - 0
               - 0
               - job_id: "REC: job_b.id"
-                quantity: 2
-            - - 0
-              - 0
-              - job_id: "REC: job_b.id"
-                quantity: 1
+                quantity: 3
       - step: "Summary view has one row per job position"
         action: "search"
         model: "manpower_planning_summary"
@@ -421,17 +409,7 @@ scenarios:
           department_id: "REC: dept.id"
           date_start: 2026-01-01
           date_end: 2026-12-31
-      - step: "Employee line with quantity 2 is rejected"
-        action: "create"
-        model: "manpower_planning_formation"
-        expect_error:
-          type: "ValidationError"
-        values:
-          planning_id: "REC: planning.id"
-          job_id: "REC: job_a.id"
-          employee_id: "REC: employee.id"
-          quantity: 2
-      - step: "Quantity 0 is rejected"
+      - step: "Negative target is rejected"
         action: "create"
         model: "manpower_planning_formation"
         expect_error:
@@ -439,18 +417,26 @@ scenarios:
         values:
           planning_id: "REC: planning.id"
           job_id: "REC: job_b.id"
+          quantity: -1
+      - step: "Target 0 is accepted"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_zero"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_b.id"
           quantity: 0
-      - step: "Create the first formation line of the employee"
+
+      - step: "Create the first formation line of the job"
         action: "create"
         model: "manpower_planning_formation"
         save_as: "line_first"
         values:
           planning_id: "REC: planning.id"
           job_id: "REC: job_a.id"
-          employee_id: "REC: employee.id"
           quantity: 1
 
-      - step: "The same employee twice in one planning is rejected"
+      - step: "The same job twice in one planning is rejected"
         action: "create"
         model: "manpower_planning_formation"
         expect_error:
@@ -458,7 +444,6 @@ scenarios:
         values:
           planning_id: "REC: planning.id"
           job_id: "REC: job_a.id"
-          employee_id: "REC: employee.id"
           quantity: 1
       - step: "Date end before date start is rejected"
         action: "create"
