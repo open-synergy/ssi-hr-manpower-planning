@@ -11,9 +11,9 @@
 ## Pre-Condition
 
 - **Record:** Status of the planning is **On Progress**.
-- **Data:** The planning has formation lines of a job position that are vacant (no
-  employee selected). Job positions whose vacant quantity is already covered by the
-  recruitment vacancies of the planning are not proposed.
+- **Data:** The planning has formation lines that are not fully filled yet (the needed
+  quantity is higher than the filled quantity). Job positions whose remaining need is
+  already covered by the recruitment vacancies of the planning are not proposed.
 - **Module:** `ssi_hr_manpower_planning_recruitment` is installed.
 - **Access:** user in group _Recruitment Vacancy: User_.
 

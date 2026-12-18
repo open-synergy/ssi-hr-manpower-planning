@@ -39,11 +39,7 @@ scenarios:
             - - 0
               - 0
               - job_id: "REC: job_a.id"
-                quantity: 2
-            - - 0
-              - 0
-              - job_id: "REC: job_a.id"
-                quantity: 1
+                quantity: 3
             - - 0
               - 0
               - job_id: "REC: job_b.id"
