@@ -349,3 +349,364 @@ scenarios:
           job_id: "REC: job.id"
           quantity: 1
           expected_join_date: 2025-12-31
+
+  - name:
+      "Create Recruitment Vacancy - Partially filled formation proposes the shortage"
+    steps:
+      - step: "Create department"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPPR Department PF"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPPR Job A PF"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPPR Job B PF"
+
+      - step: "Create employee holding job A as main job"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "MPPR Employee PF"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+
+      - step: "Create planning without formation"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation of the selected job A"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_a.id"]]
+        method: "action_confirm"
+
+      - step: "Find the formation line of job A"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "The user fills the target of job A"
+        action: "write"
+        target: "line"
+        values:
+          quantity: 3
+
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Wizard proposes job A with 2 left of target 3"
+        action: "form"
+        model: "create_recruitment_vacancy_from_manpower_planning"
+        as_user: "base.user_admin"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - assert:
+              line_ids:
+                type: "o2m"
+                check: "count"
+                expected_count: 1
+          - set: {date_start: 2026-01-01}
+          - edit:
+              field: "line_ids"
+              index: 0
+              values:
+                expected_join_date: 2026-06-01
+
+      - step: "Find the proposed line"
+        action: "search"
+        model: "create_recruitment_vacancy_from_manpower_planning_line"
+        domain:
+          - ["wizard_id", "=", "REC: wizard.id"]
+        save_as: "proposed"
+        expect_count: 1
+
+      - step: "Proposed line is the shortage of job A"
+        action: "assert"
+        target: "proposed"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_a"
+          quantity:
+            type: "value"
+            expected: 2
+
+  - name:
+      "Create Recruitment Vacancy - Main plus additional basis counts the concurrent
+      employee"
+    steps:
+      - step: "Create department"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPPR Department MA"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPPR Job A MA"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPPR Job B MA"
+
+      - step: "Create employee holding job A as main job and job B as additional job"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "MPPR Employee MA"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+          additional_job_ids:
+            - [6, 0, ["REC: job_b.id"]]
+
+      - step: "Create planning without formation"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation of the selected job B"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_b.id"]]
+        method: "action_confirm"
+
+      - step: "Find the formation line of job B"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_b.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "The user fills the target of job B"
+        action: "write"
+        target: "line"
+        values:
+          quantity: 1
+
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Wizard proposes nothing since the concurrent employee fills job B"
+        action: "form"
+        model: "create_recruitment_vacancy_from_manpower_planning"
+        as_user: "base.user_admin"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - assert:
+              line_ids:
+                type: "o2m"
+                check: "count"
+                expected_count: 0
+
+  - name: "Create Recruitment Vacancy - Main only basis ignores the concurrent employee"
+    steps:
+      - step: "Create department"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "MPPR Department MO"
+
+      - step: "Create job A"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_a"
+        values:
+          name: "MPPR Job A MO"
+
+      - step: "Create job B"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_b"
+        values:
+          name: "MPPR Job B MO"
+
+      - step: "Create employee holding job A as main job and job B as additional job"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "MPPR Employee MO"
+          department_id: "REC: dept.id"
+          job_id: "REC: job_a.id"
+          additional_job_ids:
+            - [6, 0, ["REC: job_b.id"]]
+
+      - step: "Create planning without formation"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Generate formation of the selected job B"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_b.id"]]
+          vacancy_basis: "main"
+        method: "action_confirm"
+
+      - step: "Find the formation line of job B"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_b.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "The user fills the target of job B"
+        action: "write"
+        target: "line"
+        values:
+          quantity: 1
+
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Wizard proposes job B with the whole target of 1"
+        action: "form"
+        model: "create_recruitment_vacancy_from_manpower_planning"
+        as_user: "base.user_admin"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - assert:
+              line_ids:
+                type: "o2m"
+                check: "count"
+                expected_count: 1
+          - set: {date_start: 2026-01-01}
+          - edit:
+              field: "line_ids"
+              index: 0
+              values:
+                expected_join_date: 2026-06-01
+
+      - step: "Find the proposed line"
+        action: "search"
+        model: "create_recruitment_vacancy_from_manpower_planning_line"
+        domain:
+          - ["wizard_id", "=", "REC: wizard.id"]
+        save_as: "proposed"
+        expect_count: 1
+
+      - step: "Proposed line is the shortage of job B"
+        action: "assert"
+        target: "proposed"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_b"
+          quantity:
+            type: "value"
+            expected: 1
