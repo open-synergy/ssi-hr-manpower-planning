@@ -68,10 +68,12 @@ class CreateRecruitmentVacancyFromManpowerPlanning(models.TransientModel):
     def _prepare_default_line_values(self, planning):
         """Build the proposed lines for a planning.
 
-        Per job position, the remaining need is the vacant quantity of
-        the formation lines minus the quantity already requested by the
-        non-cancelled vacancies of the planning. Jobs with nothing left
-        are not proposed.
+        Per formation line, the need is the target quantity minus the
+        filled quantity, never below zero, so an over-filled line does
+        not reduce the need of another line. Per job position, the
+        remaining need is the sum of these line needs minus the
+        quantity already requested by the non-cancelled vacancies of
+        the planning. Jobs with nothing left are not proposed.
 
         Extension point: override to add proposed lines or fields.
 
@@ -80,8 +82,10 @@ class CreateRecruitmentVacancyFromManpowerPlanning(models.TransientModel):
         """
         planning = planning.sudo()
         remaining = defaultdict(int)
-        for formation in planning.formation_ids.filtered("is_vacant"):
-            remaining[formation.job_id.id] += formation.quantity
+        for formation in planning.formation_ids:
+            remaining[formation.job_id.id] += max(
+                formation.quantity - formation.quantity_filled, 0
+            )
         vacancies = planning.recruitment_vacancy_ids.filtered(
             lambda x: x.state != "cancel"
         )
