@@ -17,6 +17,56 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/models/manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a manpower planning formation line\n"
+"Database ID: %s\n"
+"Problem: Target must not be negative\n"
+"Solution: Set the target to 0 or more\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui baris formasi perencanaan tenaga kerja\n"
+"ID Basis Data: %s\n"
+"Masalah: Target tidak boleh negatif\n"
+"Solusi: Atur target menjadi 0 atau lebih\n"
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/models/manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a manpower planning formation line\n"
+"Database ID: %s\n"
+"Problem: The job position already has a formation line in this planning\n"
+"Solution: Remove the duplicated line\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui baris formasi perencanaan tenaga kerja\n"
+"ID Basis Data: %s\n"
+"Masalah: Jabatan sudah memiliki baris formasi pada perencanaan ini\n"
+"Solusi: Hapus baris yang duplikat\n"
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/wizards/generate_manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Generate formation lines\n"
+"Database ID: %s\n"
+"Problem: Formation lines can only be generated while the planning is draft\n"
+"Solution: Restart the planning to draft first\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Membuat baris formasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris formasi hanya dapat dibuat selama perencanaan berstatus Draf\n"
+"Solusi: Mulai ulang perencanaan ke status Draf terlebih dahulu\n"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__name
 msgid "# Document"
@@ -28,6 +78,7 @@ msgid "# Head Count Snapshot"
 msgstr "# Rekam Jumlah Karyawan"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__planning_id
@@ -97,6 +148,11 @@ msgstr "Status Aktivitas"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__additional_employee_ids
+msgid "Additional Employees"
+msgstr "Karyawan Rangkap"
 
 #. module: ssi_hr_manpower_planning
 #: model:res.groups,name:ssi_hr_manpower_planning.manpower_head_count_all_group
@@ -198,6 +254,11 @@ msgid "Can Start"
 msgstr "Dapat Memulai"
 
 #. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.generate_manpower_planning_formation_view_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__cancel_reason_id
 msgid "Cancel Reason"
@@ -245,8 +306,8 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__is_vacant
-msgid "Checked automatically when no employee fills this line."
-msgstr "Dicentang otomatis bila tidak ada karyawan yang mengisi baris ini."
+msgid "Checked automatically when the vacant quantity is greater than zero."
+msgstr "Dicentang otomatis bila jumlah kosong lebih besar dari nol."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__closing_count
@@ -391,6 +452,7 @@ msgid "Contract reviews of the employees of the department."
 msgstr "Tinjauan kontrak karyawan departemen."
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__create_uid
@@ -401,6 +463,7 @@ msgid "Created by"
 msgstr "Dibuat oleh"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__create_date
@@ -462,6 +525,7 @@ msgid "Department: %s"
 msgstr "Departemen: %s"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__display_name
@@ -499,21 +563,21 @@ msgid "Draft"
 msgstr "Draf"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__planning_id
+msgid ""
+"Draft manpower planning whose formation is generated. It is passed by the "
+"button of the planning."
+msgstr ""
+"Perencanaan tenaga kerja berstatus Draf yang formasinya dibuat. Diteruskan "
+"oleh tombol pada perencanaan."
+
+#. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_contract__employee_id
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__employee_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
 #, python-format
 msgid "Employee"
 msgstr "Karyawan"
-
-#. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__employee_id
-msgid ""
-"Employee who already fills this position. Leave empty when the position is "
-"vacant."
-msgstr ""
-"Karyawan yang sudah mengisi posisi ini. Kosongkan bila posisi masih kosong."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__employee_id
@@ -524,10 +588,12 @@ msgstr "Karyawan yang kontraknya ditinjau."
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.res_config_settings_view_form
 msgid ""
 "Employees with one of these statuses are listed by\n"
-"                            the Generate Contract button of a manpower planning."
+"                            the Generate Contract button of a manpower "
+"planning."
 msgstr ""
 "Karyawan dengan salah satu status ini didaftarkan oleh\n"
-"                            tombol Buat Kontrak pada perencanaan tenaga kerja."
+"                            tombol Buat Kontrak pada perencanaan tenaga "
+"kerja."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_res_config_settings__manpower_contract_employment_status_ids
@@ -542,8 +608,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_res_company__manpower_contract_employment_status_ids
 msgid ""
 "Employment statuses of the employees whose contract is reviewed in a "
-"manpower planning. The Generate Contract button of a manpower planning takes"
-" the employees of the company that have one of these statuses."
+"manpower planning. The Generate Contract button of a manpower planning takes "
+"the employees of the company that have one of these statuses."
 msgstr ""
 "Status kepegawaian karyawan yang kontraknya ditinjau dalam perencanaan "
 "tenaga kerja. Tombol Buat Kontrak pada perencanaan tenaga kerja mengambil "
@@ -577,6 +643,25 @@ msgstr "Terisi"
 #, python-format
 msgid "Filled (%)"
 msgstr "Terisi (%)"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_additional
+msgid "Filled (Additional)"
+msgstr "Terisi (Rangkap)"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_main
+msgid "Filled (Main)"
+msgstr "Terisi (Utama)"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled
+msgid ""
+"Filled number that follows the vacancy basis: main plus additional "
+"employees, or main employees only."
+msgstr ""
+"Jumlah terisi yang mengikuti dasar lowongan: karyawan utama ditambah "
+"rangkap, atau karyawan utama saja."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_follower_ids
@@ -624,8 +709,8 @@ msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
 msgstr ""
-"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau"
-" informasi tambahan terkait transaksi."
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__notes
@@ -643,6 +728,17 @@ msgid "Generate Contract"
 msgstr "Buat Kontrak"
 
 #. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.generate_manpower_planning_formation_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_view_form
+msgid "Generate Formation"
+msgstr "Buat Formasi"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model,name:ssi_hr_manpower_planning.model_generate_manpower_planning_formation
+msgid "Generate Manpower Planning Formation"
+msgstr "Buat Formasi Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.actions.act_window,name:ssi_hr_manpower_planning.manpower_head_count_action
 #: model:ir.ui.menu,name:ssi_hr_manpower_planning.manpower_head_count_menu
 msgid "Head Count Snapshots"
@@ -657,8 +753,7 @@ msgstr "Jumlah Karyawan"
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__line_ids
 msgid ""
 "Head count per department and job position, built by the compute button."
-msgstr ""
-"Jumlah karyawan per departemen dan jabatan, dibuat oleh tombol hitung."
+msgstr "Jumlah karyawan per departemen dan jabatan, dibuat oleh tombol hitung."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count_line__head_count_id
@@ -666,6 +761,7 @@ msgid "Head count snapshot that owns this line."
 msgstr "Rekam jumlah karyawan pemilik baris ini."
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__id
@@ -731,6 +827,11 @@ msgid "Job Position"
 msgstr "Jabatan"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__job_ids
+msgid "Job Positions"
+msgstr "Jabatan"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_contract__job_id
 msgid "Job position of the employee, copied from the employee."
 msgstr "Jabatan karyawan, disalin dari karyawan."
@@ -747,8 +848,21 @@ msgstr "Jabatan yang tenaga kerjanya diringkas."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__job_id
-msgid "Job position this formation line is planned for."
-msgstr "Jabatan yang direncanakan pada baris formasi ini."
+msgid ""
+"Job position this formation line is planned for. A job position can only "
+"appear once in a planning."
+msgstr ""
+"Jabatan yang direncanakan pada baris formasi ini. Satu jabatan hanya dapat "
+"muncul sekali dalam satu perencanaan."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__job_ids
+msgid ""
+"Job positions to generate. Leave empty to generate all job positions of the "
+"company of the planning."
+msgstr ""
+"Jabatan yang akan dibuat. Kosongkan untuk membuat seluruh jabatan pada "
+"perusahaan perencanaan."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__joined_count
@@ -756,6 +870,7 @@ msgid "Joined"
 msgstr "Masuk"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line____last_update
@@ -771,6 +886,7 @@ msgid "Last Modified on"
 msgstr "Terakhir Diubah pada"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__write_uid
@@ -781,6 +897,7 @@ msgid "Last Updated by"
 msgstr "Terakhir Diperbarui oleh"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count_line__write_date
@@ -793,8 +910,8 @@ msgstr "Terakhir Diperbarui pada"
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__department_id
 msgid ""
-"Limit the snapshot to the employees of this department. Leave empty to count"
-" all departments."
+"Limit the snapshot to the employees of this department. Leave empty to count "
+"all departments."
 msgstr ""
 "Batasi rekaman pada karyawan departemen ini. Kosongkan untuk menghitung "
 "semua departemen."
@@ -811,11 +928,28 @@ msgid "MANPOWER PLANNING %s"
 msgstr "PERENCANAAN TENAGA KERJA %s"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__generate_manpower_planning_formation__vacancy_basis__main_additional
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__vacancy_basis__main_additional
+msgid "Main + Additional"
+msgstr "Utama + Rangkap"
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_main_attachment_id
 msgid "Main Attachment"
 msgstr "Lampiran Utama"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__main_employee_ids
+msgid "Main Employees"
+msgstr "Karyawan Utama"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__generate_manpower_planning_formation__vacancy_basis__main
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__vacancy_basis__main
+msgid "Main Only"
+msgstr "Hanya Utama"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model,name:ssi_hr_manpower_planning.model_manpower_contract_recommendation
@@ -954,7 +1088,8 @@ msgstr ""
 "\n"
 "* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
 "* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
-"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
 "tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_hr_manpower_planning
@@ -1077,6 +1212,19 @@ msgid "Number of employees active on the last day of the period."
 msgstr "Jumlah karyawan aktif pada hari terakhir periode."
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_additional
+msgid ""
+"Number of employees that hold this job position as an additional job "
+"position."
+msgstr "Jumlah karyawan yang memegang jabatan ini sebagai jabatan rangkap."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled_main
+msgid ""
+"Number of employees that hold this job position as their main job position."
+msgstr "Jumlah karyawan yang memegang jabatan ini sebagai jabatan utama."
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count_line__joined_count
 msgid "Number of employees who joined during the period."
 msgstr "Jumlah karyawan yang masuk selama periode."
@@ -1108,22 +1256,13 @@ msgid "Number of messages with delivery error"
 msgstr "Jumlah pesan dengan kesalahan pengiriman"
 
 #. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_filled
-msgid ""
-"Number of people already filling this line: 1 when an employee is selected, "
-"otherwise 0."
-msgstr ""
-"Jumlah orang yang sudah mengisi baris ini: 1 bila karyawan dipilih, selain "
-"itu 0."
-
-#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity
 msgid ""
-"Number of people needed for this job position. It must be exactly 1 when an "
-"employee is selected."
+"Number of people targeted for this job position. It is filled by the user "
+"and must not be negative."
 msgstr ""
-"Jumlah orang yang dibutuhkan untuk jabatan ini. Harus tepat 1 bila karyawan "
-"dipilih."
+"Jumlah orang yang ditargetkan untuk jabatan ini. Diisi oleh pengguna dan "
+"tidak boleh negatif."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_contract_recommendation__message_unread_counter
@@ -1175,17 +1314,17 @@ msgid ""
 "Percentage of the needed manpower that is already filled. Shown as is, "
 "without rounding up."
 msgstr ""
-"Persentase kebutuhan tenaga kerja yang sudah terisi. Ditampilkan apa adanya,"
-" tanpa pembulatan ke atas."
+"Persentase kebutuhan tenaga kerja yang sudah terisi. Ditampilkan apa adanya, "
+"tanpa pembulatan ke atas."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__percent_vacant
 msgid ""
-"Percentage of the needed manpower that is still vacant. Shown as is, without"
-" rounding up."
+"Percentage of the needed manpower that is still vacant. Shown as is, without "
+"rounding up."
 msgstr ""
-"Persentase kebutuhan tenaga kerja yang masih kosong. Ditampilkan apa adanya,"
-" tanpa pembulatan ke atas."
+"Persentase kebutuhan tenaga kerja yang masih kosong. Ditampilkan apa adanya, "
+"tanpa pembulatan ke atas."
 
 #. module: ssi_hr_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_summary_content
@@ -1218,13 +1357,13 @@ msgstr "Jumlah Terisi"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__quantity_needed
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_needed
 msgid "Quantity Needed"
 msgstr "Jumlah Dibutuhkan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__quantity_vacant
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_vacant
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_vacant
 msgid "Quantity Vacant"
 msgstr "Jumlah Kosong"
@@ -1282,7 +1421,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__restart_ok
@@ -1301,6 +1441,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__reviewer_id
 msgid "Reviewer"
 msgstr "Pemeriksa"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage
+msgid "Shortage (Main + Additional)"
+msgstr "Kekurangan (Utama + Rangkap)"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage_main
+msgid "Shortage (Main Only)"
+msgstr "Kekurangan (Hanya Utama)"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__additional_employee_ids
+msgid ""
+"Snapshot of the employees that hold this job position as an additional job "
+"position. Written by the Generate Formation wizard only."
+msgstr ""
+"Rekaman karyawan yang memegang jabatan ini sebagai jabatan rangkap. Hanya "
+"ditulis oleh wizard Buat Formasi."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__main_employee_ids
+msgid ""
+"Snapshot of the employees that hold this job position as their main job "
+"position. Written by the Generate Formation wizard only."
+msgstr ""
+"Rekaman karyawan yang memegang jabatan ini sebagai jabatan utama. Hanya "
+"ditulis oleh wizard Buat Formasi."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__category
@@ -1371,6 +1539,38 @@ msgid "Summary"
 msgstr "Ringkasan"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity
+msgid "Target"
+msgstr "Target"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_vacant
+msgid ""
+"Target minus the filled quantity. A negative value means more people than "
+"the target."
+msgstr ""
+"Target dikurangi jumlah terisi. Nilai negatif berarti jumlah orang melebihi "
+"target."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage
+msgid ""
+"Target minus the main and additional employees. A negative value means more "
+"people than the target."
+msgstr ""
+"Target dikurangi karyawan utama dan rangkap. Nilai negatif berarti jumlah "
+"orang melebihi target."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__quantity_shortage_main
+msgid ""
+"Target minus the main employees. A negative value means more people than the "
+"target."
+msgstr ""
+"Target dikurangi karyawan utama. Nilai negatif berarti jumlah orang melebihi "
+"target."
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__is_terminate
 msgid "Terminate Contract"
 msgstr "Akhiri Kontrak"
@@ -1391,14 +1591,18 @@ msgid "Total"
 msgstr "Total"
 
 #. module: ssi_hr_manpower_planning
-#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__quantity_filled
-msgid "Total manpower already filled by an employee."
-msgstr "Total tenaga kerja yang sudah diisi karyawan."
-
-#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_filled
 msgid "Total manpower already filled for the job position."
 msgstr "Total tenaga kerja yang sudah terisi untuk jabatan."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__quantity_filled
+msgid ""
+"Total manpower already filled: the distinct employees of all formation "
+"lines, counted per person."
+msgstr ""
+"Total tenaga kerja yang sudah terisi: karyawan berbeda dari seluruh baris "
+"formasi, dihitung per orang."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__quantity_needed
@@ -1430,16 +1634,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat "
+"menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_hr_manpower_planning
@@ -1500,12 +1707,28 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab meninjau dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__vacancy_basis
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__vacancy_basis
+msgid "Vacancy Basis"
+msgstr "Dasar Lowongan"
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__vacancy_basis
+msgid ""
+"Vacancy basis given to the new formation lines. Lines that already exist "
+"keep their own basis."
+msgstr ""
+"Dasar lowongan yang diberikan pada baris formasi baru. Baris yang sudah ada "
+"tetap memakai dasarnya sendiri."
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -1555,6 +1778,15 @@ msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__vacancy_basis
+msgid ""
+"Which filled number is subtracted from the target to get the vacant "
+"quantity: main and additional employees together, or main employees only."
+msgstr ""
+"Jumlah terisi mana yang dikurangkan dari target untuk mendapatkan jumlah "
+"kosong: karyawan utama dan rangkap bersama-sama, atau karyawan utama saja."
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__state
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning__state
 msgid ""
@@ -1568,4 +1800,5 @@ msgstr ""
 "\n"
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
 "* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul\n"
-"  mixin turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+"  mixin turunan (seperti mixin konfirmasi/selesai/batal) melalui "
+"'selection_add'."
