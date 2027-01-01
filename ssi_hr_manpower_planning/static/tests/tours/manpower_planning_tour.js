@@ -565,4 +565,58 @@ odoo.define("ssi_hr_manpower_planning.manpower_planning_tour", function (require
             ]
         )
     );
+
+    // IK: docs/manpower_planning/18-calculate-quantity.md
+    tour.register(
+        "ssi_hr_manpower_planning_manpower_planning_calculate_quantity",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            // Flow 2 -- Open the draft planning to calculate.
+            openPlanningByDepartment("Tour MPP Calculate Dept"),
+            [
+                // Flow 3 -- Click the Calculate button.
+                {
+                    content: "Click the Calculate button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_calculate_quantity']",
+                    extra_trigger: ".o_form_view",
+                },
+                {
+                    // The button sits in the statusbar, so it stays
+                    // disabled while the action and the reload run.
+                    content: "Calculate has finished",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_calculate_quantity']:enabled",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 4 -- Open the Formations tab.
+                {
+                    content: "Open the Formations tab",
+                    trigger: ".o_notebook .nav-link:contains(Formations)",
+                    extra_trigger: ".o_form_view",
+                },
+
+                // Post-Condition -- the formation line is still listed.
+                // The Target of a Manual line staying the same is a value
+                // and belongs to the unit test.
+                {
+                    content: "The formation line is listed",
+                    trigger:
+                        ".o_field_x2many[name='formation_ids'] .o_data_row:contains(Tour MPP Calculate Job)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });

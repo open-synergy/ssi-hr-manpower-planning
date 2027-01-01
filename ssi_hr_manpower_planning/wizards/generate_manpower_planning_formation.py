@@ -175,9 +175,22 @@ Solution: Restart the planning to draft first
                 "job_id": job.id,
                 "quantity": 0,
                 "vacancy_basis": self.vacancy_basis,
+                "calculation_method": self._get_formation_calculation_method(job),
             }
         )
         return values
+
+    def _get_formation_calculation_method(self, job):
+        """Pick the calculation method of a new line of a job position.
+
+        Extension point: override to give some job positions another
+        method. Lines that already exist keep their own method.
+
+        :param job: a single ``hr.job`` record
+        :return: a ``calculation_method`` selection value
+        """
+        self.ensure_one()
+        return "manual"
 
     def _prepare_formation_update_values(self, main_ids, additional_ids):
         """Build the values that refresh the employee snapshots.

@@ -4,6 +4,7 @@
 
 from . import test_manpower_contract_recommendation  # noqa: F401
 from . import test_manpower_planning  # noqa: F401
+from . import test_manpower_planning_calculate_quantity  # noqa: F401
 from . import test_manpower_planning_contract  # noqa: F401
 from . import test_manpower_planning_generate_contract  # noqa: F401
 from . import test_manpower_planning_generate_formation  # noqa: F401
