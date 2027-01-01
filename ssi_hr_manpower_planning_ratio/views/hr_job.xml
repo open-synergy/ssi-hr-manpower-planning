@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_job_view_form" model="ir.ui.view">
+        <field name="name">hr.job.form - ssi_hr_manpower_planning_ratio</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="manpower_ratio" string="Manpower Ratio">
+                    <group name="manpower_ratio_group">
+                        <field name="manpower_ratio" />
+                        <field name="manpower_ratio_scope" />
+                        <field
+                            name="manpower_ratio_job_ids"
+                            widget="many2many_tags"
+                            attrs="{'invisible': [('manpower_ratio_scope', '!=', 'job')]}"
+                        />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

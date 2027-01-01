@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="assets_tests"
+        name="ssi_hr_manpower_planning_ratio assets tests"
+        inherit_id="web.assets_tests"
+    >
+        <xpath expr="." position="inside">
+            <script
+                type="text/javascript"
+                src="/ssi_hr_manpower_planning_ratio/static/tests/tours/hr_job_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_manpower_planning_ratio/static/tests/tours/manpower_planning_tour.js"
+            />
+        </xpath>
+    </template>
+</odoo>
