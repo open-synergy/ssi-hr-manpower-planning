@@ -63,6 +63,12 @@
                         attrs="{'invisible':[('state','!=','draft')]}"
                     />
                 <button
+                        name="action_calculate_quantity"
+                        type="object"
+                        string="Calculate"
+                        attrs="{'invisible':[('state','!=','draft')]}"
+                    />
+                <button
                         name="action_generate_contract"
                         type="object"
                         string="Generate Contract"
@@ -87,6 +93,7 @@
                         <tree editable="bottom">
                             <field name="job_id" options="{'no_create': True}" />
                             <field name="quantity" />
+                            <field name="calculation_method" />
                             <field name="quantity_filled_main" />
                             <field name="quantity_filled_additional" />
                             <field name="quantity_shortage" />
@@ -101,6 +108,7 @@
                             <group name="formation_group_1">
                                 <field name="job_id" />
                                 <field name="quantity" />
+                                <field name="calculation_method" />
                                 <field name="vacancy_basis" />
                                 <field name="quantity_filled_main" />
                                 <field name="quantity_filled_additional" />

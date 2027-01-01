@@ -66,6 +66,10 @@ class TestUiManpowerPlanning(HttpSavepointCase):
         cls._run_transition(cls.planning_finish, "action_confirm")
         cls._run_transition(cls.planning_finish, "action_approve_approval")
 
+        # Pre-Condition 18-calculate-quantity.md: Draft, with one
+        # formation line of the Manual method.
+        cls.planning_calculate = cls._create_planning("Calculate")
+
         # Pre-Condition 10-cancel.md: Draft, one of the states the
         # cancel policy allows.
         cls.planning_cancel = cls._create_planning("Cancel")
@@ -237,5 +241,16 @@ class TestUiManpowerPlanning(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_hr_manpower_planning_manpower_planning_generate_formation",
+            login="admin",
+        )
+
+    def test_calculate_quantity(self):
+        """Run the calculate tour for ``manpower_planning``.
+
+        IK: docs/manpower_planning/18-calculate-quantity.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_hr_manpower_planning_manpower_planning_calculate_quantity",
             login="admin",
         )

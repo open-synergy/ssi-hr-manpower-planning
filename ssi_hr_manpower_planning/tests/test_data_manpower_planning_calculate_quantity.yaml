@@ -1,0 +1,137 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create department D"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept"
+      values:
+        name: "MPP CQ D"
+
+    - step: "Create job A"
+      action: "create"
+      model: "hr.job"
+      save_as: "job_a"
+      values:
+        name: "MPP CQ Job A"
+
+    - step: "Create manpower planning"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: dept.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "Calculate Quantity - Generated line is manual with target 0"
+    steps:
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_a.id"]]
+        method: "action_confirm"
+
+      - step: "Find the line of job_a"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+
+      - step: "The new line is manual with target 0"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          calculation_method:
+            type: "value"
+            expected: "manual"
+          quantity:
+            type: "value"
+            expected: 0
+
+  - name: "Calculate Quantity - Manual target is kept and stays editable"
+    steps:
+      - step: "Create a manual line with target 7"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_a"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_a.id"
+          quantity: 7
+          calculation_method: "manual"
+
+      - step: "Calculate"
+        action: "call"
+        target: "planning"
+        method: "action_calculate_quantity"
+
+      - step: "The manual target is not changed"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 7
+
+      - step: "The user edits the target after Calculate"
+        action: "write"
+        target: "line_a"
+        values:
+          quantity: 9
+
+      - step: "The edited target is kept"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 9
+
+  - name: "Calculate Quantity - Default method is manual"
+    steps:
+      - step: "Create a line without calculation method"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_a"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_a.id"
+
+      - step: "The method defaults to manual"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          calculation_method:
+            type: "value"
+            expected: "manual"
+
+  - name: "Calculate Quantity - Rejected when the planning is not draft"
+    steps:
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Calculating is rejected"
+        action: "call"
+        target: "planning"
+        method: "action_calculate_quantity"
+        expect_error:
+          type: "UserError"
+          message_contains: "while the planning is draft"

@@ -40,6 +40,17 @@ class ManpowerPlanningFormation(models.Model):
         help="Number of people targeted for this job position. It is "
         "filled by the user and must not be negative.",
     )
+    calculation_method = fields.Selection(
+        string="Calculation Method",
+        selection=[
+            ("manual", "Manual"),
+        ],
+        default="manual",
+        required=True,
+        help="How the target of this line is calculated by the Calculate "
+        "button. Manual keeps the target filled in by the user; other "
+        "methods are added by their own modules.",
+    )
     main_employee_ids = fields.Many2many(
         string="Main Employees",
         comodel_name="hr.employee",
@@ -223,6 +234,20 @@ Solution: Set the target to 0 or more
         """
         self.ensure_one()
         return self.quantity >= 0
+
+    def _prepare_calculation_values(self):
+        """Build the values the Calculate button writes on the line.
+
+        Extension point: a method module adds its option to
+        ``calculation_method`` and overrides this method, returning its
+        values when ``calculation_method`` is its own code and calling
+        ``super()`` otherwise.
+
+        :return: dict of ``manpower_planning_formation`` write values,
+            empty when the line must not be changed
+        """
+        self.ensure_one()
+        return {}
 
     def _get_job_duplicate_criteria(self):
         """Build the domain of other lines using the same job position.

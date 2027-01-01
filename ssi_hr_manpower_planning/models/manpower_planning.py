@@ -227,6 +227,17 @@ class ManpowerPlanning(models.Model):
         for record in self.sudo():
             record._generate_contract()
 
+    def action_calculate_quantity(self):
+        """Calculate the targets of the formation lines.
+
+        Triggered by the **Calculate** button of a draft planning. Only
+        lines whose calculation method is not Manual are changed.
+
+        :return: nothing; the form stays open on the planning
+        """
+        for record in self.sudo():
+            record._calculate_quantity()
+
     def action_generate_formation(self):
         """Open the wizard that generates the formation lines.
 
@@ -238,6 +249,49 @@ class ManpowerPlanning(models.Model):
         for record in self.sudo():
             result = record._generate_formation()
         return result
+
+    def _calculate_quantity(self):
+        """Write the calculated values on the formation lines.
+
+        Each line returned by ``_get_calculation_formation_ids`` gets the
+        values of its ``_prepare_calculation_values``; a line without
+        values is left as it is.
+
+        :raises UserError: when the planning is not a draft
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            error_message = (
+                _(
+                    """
+Document Type: %s
+Context: Calculate formation target
+Database ID: %s
+Problem: Targets can only be calculated while the planning is draft
+Solution: Restart the planning to draft first
+"""
+                )
+                % (
+                    self._description.lower(),
+                    self.id,
+                )
+            )
+            raise UserError(error_message)
+        for formation in self._get_calculation_formation_ids():
+            values = formation._prepare_calculation_values()
+            if values:
+                formation.write(values)
+
+    def _get_calculation_formation_ids(self):
+        """Return the formation lines the Calculate button processes.
+
+        Extension point: override to narrow or widen the lines.
+
+        :return: ``manpower_planning_formation`` recordset of the lines
+            whose calculation method is not Manual
+        """
+        self.ensure_one()
+        return self.formation_ids.filtered(lambda r: r.calculation_method != "manual")
 
     def _generate_formation(self):
         """Build the action that opens the Generate Formation wizard.
