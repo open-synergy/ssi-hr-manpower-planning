@@ -36,6 +36,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Calculate formation target\n"
+"Database ID: %s\n"
+"Problem: Targets can only be calculated while the planning is draft\n"
+"Solution: Restart the planning to draft first\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/wizards/generate_manpower_planning_formation.py:0
 #, python-format
 msgid ""
@@ -178,6 +190,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_view_form
+msgid "Calculate"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__calculation_method
+msgid "Calculation Method"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
@@ -708,6 +730,14 @@ msgid "Head count snapshot that owns this line."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__calculation_method
+msgid ""
+"How the target of this line is calculated by the Calculate button. Manual "
+"keeps the target filled in by the user; other methods are added by their own"
+" modules."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__id
@@ -1002,6 +1032,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__planning_id
 msgid "Manpower planning document the summary line belongs to."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__calculation_method__manual
+msgid "Manual"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning
