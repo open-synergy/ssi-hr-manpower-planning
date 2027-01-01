@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="manpower_planning_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >manpower_planning.form - ssi_hr_manpower_planning_ratio</field>
+        <field name="model">manpower_planning</field>
+        <field
+            name="inherit_id"
+            ref="ssi_hr_manpower_planning.manpower_planning_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='formation_ids']/tree/field[@name='calculation_method']"
+                position="after"
+            >
+                <field
+                    name="ratio"
+                    attrs="{'readonly': [('calculation_method', '!=', 'ratio')]}"
+                />
+                <field
+                    name="ratio_scope"
+                    attrs="{'readonly': [('calculation_method', '!=', 'ratio')]}"
+                />
+                <field
+                    name="ratio_job_ids"
+                    widget="many2many_tags"
+                    attrs="{'readonly': ['|', ('calculation_method', '!=', 'ratio'), ('ratio_scope', '!=', 'job')]}"
+                />
+                <field name="ratio_driver_quantity" />
+            </xpath>
+            <xpath
+                expr="//field[@name='formation_ids']/form//field[@name='calculation_method']"
+                position="after"
+            >
+                <field
+                    name="ratio"
+                    attrs="{'readonly': [('calculation_method', '!=', 'ratio')]}"
+                />
+                <field
+                    name="ratio_scope"
+                    attrs="{'readonly': [('calculation_method', '!=', 'ratio')]}"
+                />
+                <field
+                    name="ratio_job_ids"
+                    widget="many2many_tags"
+                    attrs="{'readonly': ['|', ('calculation_method', '!=', 'ratio'), ('ratio_scope', '!=', 'job')]}"
+                />
+                <field name="ratio_driver_quantity" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,359 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create department P"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_p"
+      values:
+        name: "MPPR P"
+
+    - step: "Create department C"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_c"
+      values:
+        name: "MPPR C"
+        parent_id: "REC: dept_p.id"
+
+    - step: "Create department O"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_o"
+      values:
+        name: "MPPR O"
+
+    - step: "Create job X"
+      action: "create"
+      model: "hr.job"
+      save_as: "job_x"
+      values:
+        name: "MPPR Job X"
+
+    - step: "Create job Y"
+      action: "create"
+      model: "hr.job"
+      save_as: "job_y"
+      values:
+        name: "MPPR Job Y"
+
+    - step: "Create manpower planning"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: dept_p.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "Ratio - Department scope counts the department tree only"
+    steps:
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 1"
+          department_id: "REC: dept_p.id"
+
+      - step: "Create employee 2"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 2"
+          department_id: "REC: dept_p.id"
+
+      - step: "Create employee 3"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 3"
+          department_id: "REC: dept_c.id"
+
+      - step: "Create employee 4"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 4"
+          department_id: "REC: dept_o.id"
+
+      - step: "Create employee 5"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 5"
+          department_id: "REC: dept_p.id"
+          active: false
+
+      - step: "Create a Ratio line of the department scope"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_x"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_x.id"
+          calculation_method: "ratio"
+          ratio: 2
+          ratio_scope: "department"
+
+      - step: "Calculate"
+        action: "call"
+        target: "planning"
+        method: "action_calculate_quantity"
+
+      - step: "Three drivers give a target of two"
+        action: "assert"
+        target: "line_x"
+        asserts:
+          ratio_driver_quantity:
+            type: "value"
+            expected: 3
+          quantity:
+            type: "value"
+            expected: 2
+
+  - name: "Ratio - Job scope counts the main job position only"
+    steps:
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 1"
+          job_id: "REC: job_x.id"
+
+      - step: "Create employee 2"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 2"
+          job_id: "REC: job_x.id"
+
+      - step: "Create employee 3"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 3"
+          job_id: "REC: job_x.id"
+
+      - step: "Create employee 4"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 4"
+          job_id: "REC: job_y.id"
+
+      - step: "Create employee 5"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 5"
+          job_id: "REC: job_x.id"
+          active: false
+
+      - step: "Create a Ratio line of the job scope"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_y"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_y.id"
+          calculation_method: "ratio"
+          ratio: 2
+          ratio_scope: "job"
+          ratio_job_ids:
+            - [6, 0, ["REC: job_x.id"]]
+
+      - step: "Calculate"
+        action: "call"
+        target: "planning"
+        method: "action_calculate_quantity"
+
+      - step: "Three drivers give a target of two"
+        action: "assert"
+        target: "line_y"
+        asserts:
+          ratio_driver_quantity:
+            type: "value"
+            expected: 3
+          quantity:
+            type: "value"
+            expected: 2
+
+  - name: "Ratio - Manual line is kept and the calculated target stays editable"
+    steps:
+      - step: "Create employee 1"
+        action: "create"
+        model: "hr.employee"
+        values:
+          name: "MPPR Employee 1"
+          department_id: "REC: dept_p.id"
+
+      - step: "Create a manual line with target 7"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_y"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_y.id"
+          quantity: 7
+
+      - step: "Create a Ratio line"
+        action: "create"
+        model: "manpower_planning_formation"
+        save_as: "line_x"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_x.id"
+          calculation_method: "ratio"
+          ratio: 1
+          ratio_scope: "department"
+
+      - step: "Calculate"
+        action: "call"
+        target: "planning"
+        method: "action_calculate_quantity"
+
+      - step: "The manual target is not changed"
+        action: "assert"
+        target: "line_y"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 7
+
+      - step: "The Ratio target is calculated"
+        action: "assert"
+        target: "line_x"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 1
+
+      - step: "The user edits the calculated target"
+        action: "write"
+        target: "line_x"
+        values:
+          quantity: 5
+
+      - step: "The edited target is kept"
+        action: "assert"
+        target: "line_x"
+        asserts:
+          quantity:
+            type: "value"
+            expected: 5
+
+  - name: "Ratio - Wizard takes the ratio settings of the job position"
+    steps:
+      - step: "Give job X a ratio"
+        action: "write"
+        target: "job_x"
+        values:
+          manpower_ratio: 50
+          manpower_ratio_scope: "department"
+
+      - step: "Generate formation"
+        action: "wizard"
+        model: "generate_manpower_planning_formation"
+        target: "planning"
+        values:
+          planning_id: "REC: planning.id"
+          job_ids:
+            - [6, 0, ["REC: job_x.id", "REC: job_y.id"]]
+        method: "action_confirm"
+
+      - step: "Find the line of job_x"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_x.id"]
+        save_as: "line_x"
+        expect_count: 1
+
+      - step: "Find the line of job_y"
+        action: "search"
+        model: "manpower_planning_formation"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["job_id", "=", "REC: job_y.id"]
+        save_as: "line_y"
+        expect_count: 1
+
+      - step: "Job with a ratio gets the Ratio method"
+        action: "assert"
+        target: "line_x"
+        asserts:
+          calculation_method:
+            type: "value"
+            expected: "ratio"
+          ratio:
+            type: "value"
+            expected: 50
+          ratio_scope:
+            type: "value"
+            expected: "department"
+
+      - step: "Job without a ratio stays manual"
+        action: "assert"
+        target: "line_y"
+        asserts:
+          calculation_method:
+            type: "value"
+            expected: "manual"
+
+  - name: "Ratio - Zero ratio is rejected"
+    steps:
+      - step: "Create a Ratio line with ratio zero"
+        action: "create"
+        model: "manpower_planning_formation"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_x.id"
+          calculation_method: "ratio"
+          ratio: 0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Ratio must be greater than zero"
+
+  - name: "Ratio - Empty ratio is rejected"
+    steps:
+      - step: "Create a Ratio line without ratio"
+        action: "create"
+        model: "manpower_planning_formation"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_x.id"
+          calculation_method: "ratio"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Ratio must be greater than zero"
+
+  - name: "Ratio - Job scope without job position is rejected"
+    steps:
+      - step: "Create a job scoped line without job position"
+        action: "create"
+        model: "manpower_planning_formation"
+        values:
+          planning_id: "REC: planning.id"
+          job_id: "REC: job_x.id"
+          calculation_method: "ratio"
+          ratio: 2
+          ratio_scope: "job"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Selected Job Positions scope has no job position"
+
+  - name: "Ratio - Negative manpower ratio of a job position is rejected"
+    steps:
+      - step: "Create a job position with a negative ratio"
+        action: "create"
+        model: "hr.job"
+        values:
+          name: "MPPR Job Negative"
+          manpower_ratio: -1
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Manpower ratio must not be negative"
