@@ -9,7 +9,8 @@ msgstr ""
 "POT-Creation-Date: 2026-11-26 00:00+0000\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-hr-manpower-"
+"planning-14/ssi_hr_manpower_planning/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -47,6 +48,32 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Jabatan sudah memiliki baris formasi pada perencanaan ini\n"
 "Solusi: Hapus baris yang duplikat\n"
+
+#. module: ssi_hr_manpower_planning
+#: code:addons/ssi_hr_manpower_planning/models/manpower_planning.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Document Type: %s\n"
+#| "Context: Generate formation lines\n"
+#| "Database ID: %s\n"
+#| "Problem: Formation lines can only be generated while the planning is "
+#| "draft\n"
+#| "Solution: Restart the planning to draft first\n"
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Calculate formation target\n"
+"Database ID: %s\n"
+"Problem: Targets can only be calculated while the planning is draft\n"
+"Solution: Restart the planning to draft first\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Membuat baris formasi\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris formasi hanya dapat dibuat selama perencanaan berstatus Draf\n"
+"Solusi: Mulai ulang perencanaan ke status Draf terlebih dahulu\n"
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/wizards/generate_manpower_planning_formation.py:0
@@ -203,6 +230,16 @@ msgstr "Disetujui"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__message_attachment_count
 msgid "Attachment Count"
 msgstr "Jumlah Lampiran"
+
+#. module: ssi_hr_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_view_form
+msgid "Calculate"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__calculation_method
+msgid "Calculation Method"
+msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__approve_ok
@@ -761,6 +798,14 @@ msgid "Head count snapshot that owns this line."
 msgstr "Rekam jumlah karyawan pemilik baris ini."
 
 #. module: ssi_hr_manpower_planning
+#: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_formation__calculation_method
+msgid ""
+"How the target of this line is calculated by the Calculate button. Manual "
+"keeps the target filled in by the user; other methods are added by their own "
+"modules."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_contract_recommendation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_head_count__id
@@ -1061,6 +1106,11 @@ msgstr "Dokumen perencanaan tenaga kerja pemilik baris tinjauan ini."
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_planning_summary__planning_id
 msgid "Manpower planning document the summary line belongs to."
 msgstr "Dokumen perencanaan tenaga kerja pemilik baris ringkasan ini."
+
+#. module: ssi_hr_manpower_planning
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__calculation_method__manual
+msgid "Manual"
+msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__manual_number_ok
