@@ -22,7 +22,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_hr_manpower_planning](ssi_hr_manpower_planning/) | 14.0.1.6.2 |  | HR - Manpower Planning
-[ssi_hr_manpower_planning_ratio](ssi_hr_manpower_planning_ratio/) | 14.0.1.0.2 |  | HR - Manpower Planning - Ratio
+[ssi_hr_manpower_planning_ratio](ssi_hr_manpower_planning_ratio/) | 14.0.1.0.3 |  | HR - Manpower Planning - Ratio
 [ssi_hr_manpower_planning_recruitment](ssi_hr_manpower_planning_recruitment/) | 14.0.1.0.3 |  | HR - Manpower Planning - Recruitment
 
 [//]: # (end addons)
