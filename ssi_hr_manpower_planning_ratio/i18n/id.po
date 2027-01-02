@@ -6,13 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-hr-manpower-"
+"planning-14/ssi_hr_manpower_planning_ratio/id/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Language: id\n"
+"PO-Revision-Date: 2027-01-02 09:29+0000\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: code:addons/ssi_hr_manpower_planning_ratio/models/hr_job.py:0
@@ -24,6 +27,11 @@ msgid ""
 "Problem: Manpower ratio must not be negative\n"
 "Solution: Set the manpower ratio to 0 or more\n"
 msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui jabatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Rasio tenaga kerja tidak boleh negatif\n"
+"Solusi: Isi rasio tenaga kerja dengan 0 atau lebih\n"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: code:addons/ssi_hr_manpower_planning_ratio/models/manpower_planning_formation.py:0
@@ -35,6 +43,11 @@ msgid ""
 "Problem: Ratio must be greater than zero\n"
 "Solution: Enter the number of drivers per one person\n"
 msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui baris formasi perencanaan tenaga kerja\n"
+"ID Basis Data: %s\n"
+"Masalah: Rasio harus lebih besar dari nol\n"
+"Solusi: Isi jumlah karyawan acuan per satu orang\n"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: code:addons/ssi_hr_manpower_planning_ratio/models/manpower_planning_formation.py:0
@@ -46,34 +59,39 @@ msgid ""
 "Problem: The Selected Job Positions scope has no job position\n"
 "Solution: Select the job positions counted as drivers\n"
 msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui baris formasi perencanaan tenaga kerja\n"
+"ID Basis Data: %s\n"
+"Masalah: Cakupan Jabatan Terpilih belum memiliki jabatan\n"
+"Solusi: Pilih jabatan yang dihitung sebagai acuan\n"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__calculation_method
 msgid "Calculation Method"
-msgstr ""
+msgstr "Metode Perhitungan"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__hr_job__manpower_ratio_scope__company
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__ratio_scope__company
 msgid "Company"
-msgstr ""
+msgstr "Perusahaan"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_generate_manpower_planning_formation__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nama Tampilan"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_driver_quantity
 msgid "Driver Quantity"
-msgstr ""
+msgstr "Jumlah Acuan"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model,name:ssi_hr_manpower_planning_ratio.model_generate_manpower_planning_formation
 msgid "Generate Manpower Planning Formation"
-msgstr ""
+msgstr "Buat Formasi Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__calculation_method
@@ -82,18 +100,21 @@ msgid ""
 "keeps the target filled in by the user; other methods are added by their own"
 " modules."
 msgstr ""
+"Cara target baris ini dihitung oleh tombol Hitung. Isian Manual "
+"mempertahankan target yang diisi pengguna; metode lain ditambahkan oleh "
+"modulnya masing-masing."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_generate_manpower_planning_formation__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model,name:ssi_hr_manpower_planning_ratio.model_hr_job
 msgid "Job Position"
-msgstr ""
+msgstr "Jabatan"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_job_ids
@@ -101,6 +122,8 @@ msgid ""
 "Job positions whose active employees are counted as drivers when the scope "
 "is Selected Job Positions."
 msgstr ""
+"Jabatan yang karyawan aktifnya dihitung sebagai acuan bila cakupannya "
+"Jabatan Terpilih."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_job_ids
@@ -109,34 +132,36 @@ msgid ""
 "is Selected Job Positions. Only the main job position of an employee is "
 "taken into account."
 msgstr ""
+"Jabatan yang karyawan aktifnya dihitung sebagai acuan bila cakupannya "
+"Jabatan Terpilih. Hanya jabatan utama karyawan yang diperhitungkan."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_generate_manpower_planning_formation____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Terakhir Diubah pada"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model,name:ssi_hr_manpower_planning_ratio.model_manpower_planning_formation
 msgid "Manpower Planning - Formation"
-msgstr ""
+msgstr "Perencanaan Tenaga Kerja - Formasi"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_ratio.hr_job_view_form
 msgid "Manpower Ratio"
-msgstr ""
+msgstr "Rasio Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_job_ids
 msgid "Manpower Ratio Job Positions"
-msgstr ""
+msgstr "Jabatan Rasio Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_scope
 msgid "Manpower Ratio Scope"
-msgstr ""
+msgstr "Cakupan Rasio Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_driver_quantity
@@ -144,6 +169,7 @@ msgid ""
 "Number of driver employees counted by the last Calculate of the Ratio "
 "method."
 msgstr ""
+"Jumlah karyawan acuan yang dihitung oleh Hitung terakhir dengan metode Rasio."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio
@@ -151,6 +177,8 @@ msgid ""
 "Number of drivers per one person of the job position. It is used by the "
 "Ratio method and must be greater than zero."
 msgstr ""
+"Jumlah karyawan acuan per satu orang pada jabatan ini. Dipakai oleh metode "
+"Rasio dan harus lebih besar dari nol."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio
@@ -158,34 +186,36 @@ msgid ""
 "Number of drivers per one person of this job position. Zero means the job "
 "position does not use the ratio method."
 msgstr ""
+"Jumlah karyawan acuan per satu orang pada jabatan ini. Nol berarti jabatan "
+"ini tidak memakai metode rasio."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__hr_job__manpower_ratio_scope__department
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__ratio_scope__department
 msgid "Planning Department"
-msgstr ""
+msgstr "Departemen Perencanaan"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__calculation_method__ratio
 msgid "Ratio"
-msgstr ""
+msgstr "Rasio"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_job_ids
 msgid "Ratio Job Positions"
-msgstr ""
+msgstr "Jabatan Rasio"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_scope
 msgid "Ratio Scope"
-msgstr ""
+msgstr "Cakupan Rasio"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__hr_job__manpower_ratio_scope__job
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__ratio_scope__job
 msgid "Selected Job Positions"
-msgstr ""
+msgstr "Jabatan Terpilih"
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_scope
@@ -194,6 +224,9 @@ msgid ""
 " company, the department of the planning with its child departments, or "
 "selected job positions."
 msgstr ""
+"Karyawan aktif yang dihitung sebagai acuan oleh metode Rasio: seluruh "
+"perusahaan, departemen perencanaan beserta sub-departemennya, atau jabatan "
+"terpilih."
 
 #. module: ssi_hr_manpower_planning_ratio
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_scope
@@ -202,3 +235,5 @@ msgid ""
 "department of the planning with its child departments, or selected job "
 "positions."
 msgstr ""
+"Karyawan aktif yang dihitung sebagai acuan: seluruh perusahaan, departemen "
+"perencanaan beserta sub-departemennya, atau jabatan terpilih."
