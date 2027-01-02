@@ -1,0 +1,204 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_manpower_planning_ratio
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_hr_manpower_planning_ratio
+#: code:addons/ssi_hr_manpower_planning_ratio/models/hr_job.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a job position\n"
+"Database ID: %s\n"
+"Problem: Manpower ratio must not be negative\n"
+"Solution: Set the manpower ratio to 0 or more\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: code:addons/ssi_hr_manpower_planning_ratio/models/manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a manpower planning formation line\n"
+"Database ID: %s\n"
+"Problem: Ratio must be greater than zero\n"
+"Solution: Enter the number of drivers per one person\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: code:addons/ssi_hr_manpower_planning_ratio/models/manpower_planning_formation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a manpower planning formation line\n"
+"Database ID: %s\n"
+"Problem: The Selected Job Positions scope has no job position\n"
+"Solution: Select the job positions counted as drivers\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__calculation_method
+msgid "Calculation Method"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__hr_job__manpower_ratio_scope__company
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__ratio_scope__company
+msgid "Company"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_generate_manpower_planning_formation__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_driver_quantity
+msgid "Driver Quantity"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model,name:ssi_hr_manpower_planning_ratio.model_generate_manpower_planning_formation
+msgid "Generate Manpower Planning Formation"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__calculation_method
+msgid ""
+"How the target of this line is calculated by the Calculate button. Manual "
+"keeps the target filled in by the user; other methods are added by their own"
+" modules."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_generate_manpower_planning_formation__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model,name:ssi_hr_manpower_planning_ratio.model_hr_job
+msgid "Job Position"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_job_ids
+msgid ""
+"Job positions whose active employees are counted as drivers when the scope "
+"is Selected Job Positions."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_job_ids
+msgid ""
+"Job positions whose active employees are counted as drivers when the scope "
+"is Selected Job Positions. Only the main job position of an employee is "
+"taken into account."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_generate_manpower_planning_formation____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model,name:ssi_hr_manpower_planning_ratio.model_manpower_planning_formation
+msgid "Manpower Planning - Formation"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_ratio.hr_job_view_form
+msgid "Manpower Ratio"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_job_ids
+msgid "Manpower Ratio Job Positions"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_scope
+msgid "Manpower Ratio Scope"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_driver_quantity
+msgid ""
+"Number of driver employees counted by the last Calculate of the Ratio "
+"method."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio
+msgid ""
+"Number of drivers per one person of the job position. It is used by the "
+"Ratio method and must be greater than zero."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio
+msgid ""
+"Number of drivers per one person of this job position. Zero means the job "
+"position does not use the ratio method."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__hr_job__manpower_ratio_scope__department
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__ratio_scope__department
+msgid "Planning Department"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__calculation_method__ratio
+msgid "Ratio"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_job_ids
+msgid "Ratio Job Positions"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_scope
+msgid "Ratio Scope"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__hr_job__manpower_ratio_scope__job
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_ratio.selection__manpower_planning_formation__ratio_scope__job
+msgid "Selected Job Positions"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_manpower_planning_formation__ratio_scope
+msgid ""
+"Which active employees are counted as drivers by the Ratio method: the whole"
+" company, the department of the planning with its child departments, or "
+"selected job positions."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_ratio
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_ratio.field_hr_job__manpower_ratio_scope
+msgid ""
+"Which active employees are counted as drivers: the whole company, the "
+"department of the planning with its child departments, or selected job "
+"positions."
+msgstr ""
