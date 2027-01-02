@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-26 00:00+0000\n"
-"PO-Revision-Date: 2026-11-26 00:00+0000\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2027-01-02 08:17+0000\n"
+"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-hr-manpower-"
 "planning-14/ssi_hr_manpower_planning/id/>\n"
 "Language: id\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/models/manpower_planning_formation.py:0
@@ -51,15 +52,7 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning
 #: code:addons/ssi_hr_manpower_planning/models/manpower_planning.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document Type: %s\n"
-#| "Context: Generate formation lines\n"
-#| "Database ID: %s\n"
-#| "Problem: Formation lines can only be generated while the planning is "
-#| "draft\n"
-#| "Solution: Restart the planning to draft first\n"
+#, python-format
 msgid ""
 "\n"
 "Document Type: %s\n"
@@ -70,9 +63,9 @@ msgid ""
 msgstr ""
 "\n"
 "Jenis Dokumen: %s\n"
-"Konteks: Membuat baris formasi\n"
+"Konteks: Menghitung target formasi\n"
 "ID Basis Data: %s\n"
-"Masalah: Baris formasi hanya dapat dibuat selama perencanaan berstatus Draf\n"
+"Masalah: Target hanya dapat dihitung selama perencanaan berstatus Draf\n"
 "Solusi: Mulai ulang perencanaan ke status Draf terlebih dahulu\n"
 
 #. module: ssi_hr_manpower_planning
@@ -234,12 +227,12 @@ msgstr "Jumlah Lampiran"
 #. module: ssi_hr_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning.manpower_planning_view_form
 msgid "Calculate"
-msgstr ""
+msgstr "Hitung"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning_formation__calculation_method
 msgid "Calculation Method"
-msgstr ""
+msgstr "Metode Perhitungan"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_manpower_planning__approve_ok
@@ -804,6 +797,9 @@ msgid ""
 "keeps the target filled in by the user; other methods are added by their own "
 "modules."
 msgstr ""
+"Cara target baris ini dihitung oleh tombol Hitung. Isian Manual "
+"mempertahankan target yang diisi pengguna; metode lain ditambahkan oleh "
+"modulnya masing-masing."
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning.field_generate_manpower_planning_formation__id
@@ -1110,7 +1106,7 @@ msgstr "Dokumen perencanaan tenaga kerja pemilik baris ringkasan ini."
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning.selection__manpower_planning_formation__calculation_method__manual
 msgid "Manual"
-msgstr ""
+msgstr "Isian Manual"
 
 #. module: ssi_hr_manpower_planning
 #: model:ir.model.fields,help:ssi_hr_manpower_planning.field_manpower_head_count__manual_number_ok
